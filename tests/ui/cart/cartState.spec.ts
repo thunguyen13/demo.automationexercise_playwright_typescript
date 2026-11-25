@@ -9,7 +9,7 @@ import { ProductDetailsPage } from "@pages/ProductDetailsPage";
 import { ProductPage } from "@pages/ProductPage";
 import { SignUpInformationPage } from "@pages/SignUpInformationPage";
 import { UserInfo } from '@services/AuthService';
-import { buildUserData, generateUniqueEmailAndName } from '@utils/dataHelpers';
+import { buildData, generateUniqueEmailAndName } from '@utils/dataHelpers';
 import { getRandomIndexList, getRandomInt } from '@utils/helpers';
 
 test.describe("Cart After Register", () => {
@@ -23,7 +23,7 @@ test.describe("Cart After Register", () => {
         const signUpInformationPage = new SignUpInformationPage(page);
         const accountCreatedPage = new AccountCreatedPage(page);
         const header = accountCreatedPage.header;
-        const userInfo = buildUserData(validAccInfo, {
+        const userInfo = buildData(validAccInfo, {
             overrides: generateUniqueEmailAndName()
         }) as UserInfo;
 
@@ -50,7 +50,7 @@ test.describe("Cart After Register", () => {
         const registerPage = new LogInSignUpPage(page);
         const signUpInformationPage = new SignUpInformationPage(page);
         const header = signUpInformationPage.header;
-        const userInfo = buildUserData(validAccInfo, {
+        const userInfo = buildData(validAccInfo, {
             overrides: generateUniqueEmailAndName()
         }) as UserInfo;
 
@@ -69,7 +69,7 @@ test.describe("Cart After Register", () => {
 });
 
 test.describe("Cart After Login", () => {
-    const userInfo = buildUserData(validAccInfo, {
+    const userInfo = buildData(validAccInfo, {
         overrides: generateUniqueEmailAndName()
     }) as UserInfo;
     test.beforeAll(async ({ createUser }) => {

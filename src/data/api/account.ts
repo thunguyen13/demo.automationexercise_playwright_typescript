@@ -1,6 +1,5 @@
-import { getEnv } from "@config/env.config";
 import { UserInfo } from "@services/AuthService";
-import { buildUserData, generateUniqueEmailAndName } from "@utils/dataHelpers";
+import { buildData, generateUniqueEmailAndName } from "@utils/dataHelpers";
 import { generateUniqueNumberString } from "@utils/helpers";
 
 const randomString = generateUniqueNumberString(100, 999, true);
@@ -154,13 +153,13 @@ export const notFoundData: Array<TypeLogin> = [
 export const validRegisterData: Array<TypeUserInfo> = [
   {
     case: "Valid user data - Full fields",
-    payloadData: buildUserData(validAccInfo, {
+    payloadData: buildData(validAccInfo, {
       overrides: generateUniqueEmailAndName(),
     }),
   },
   {
     case: "Valid user data - Only required fields",
-    payloadData: buildUserData(validAccInfo, {
+    payloadData: buildData(validAccInfo, {
       overrides: generateUniqueEmailAndName(),
       deleteFields: [
         "title",
@@ -174,7 +173,7 @@ export const validRegisterData: Array<TypeUserInfo> = [
   },
   {
     case: "Valid user data - some optional fields are empty",
-    payloadData: buildUserData(validAccInfo, {
+    payloadData: buildData(validAccInfo, {
       overrides: { ...generateUniqueEmailAndName(), company: "", address2: "" },
       deleteFields: ["birth_date"],
     }),
@@ -184,7 +183,7 @@ export const validRegisterData: Array<TypeUserInfo> = [
 export const missingFieldRegisterData: Array<TypeUserInfo> = [
   {
     case: "Missing required field - email",
-    payloadData: buildUserData(validAccInfo, {
+    payloadData: buildData(validAccInfo, {
       overrides: generateUniqueEmailAndName(),
       deleteFields: ["email"],
     }),
@@ -192,7 +191,7 @@ export const missingFieldRegisterData: Array<TypeUserInfo> = [
   },
   {
     case: "Missing required field - password",
-    payloadData: buildUserData(validAccInfo, {
+    payloadData: buildData(validAccInfo, {
       overrides: generateUniqueEmailAndName(),
       deleteFields: ["password"],
     }),
@@ -200,7 +199,7 @@ export const missingFieldRegisterData: Array<TypeUserInfo> = [
   },
   {
     case: "Missing required field - name",
-    payloadData: buildUserData(validAccInfo, {
+    payloadData: buildData(validAccInfo, {
       overrides: generateUniqueEmailAndName(),
       deleteFields: ["name"],
     }),
@@ -208,7 +207,7 @@ export const missingFieldRegisterData: Array<TypeUserInfo> = [
   },
   {
     case: "Missing required field - lastname",
-    payloadData: buildUserData(validAccInfo, {
+    payloadData: buildData(validAccInfo, {
       overrides: generateUniqueEmailAndName(),
       deleteFields: ["lastname"],
     }),
@@ -216,7 +215,7 @@ export const missingFieldRegisterData: Array<TypeUserInfo> = [
   },
   {
     case: "Missing required field - firstname",
-    payloadData: buildUserData(validAccInfo, {
+    payloadData: buildData(validAccInfo, {
       overrides: generateUniqueEmailAndName(),
       deleteFields: ["firstname"],
     }),
@@ -224,7 +223,7 @@ export const missingFieldRegisterData: Array<TypeUserInfo> = [
   },
   {
     case: "Missing required field - city",
-    payloadData: buildUserData(validAccInfo, {
+    payloadData: buildData(validAccInfo, {
       overrides: generateUniqueEmailAndName(),
       deleteFields: ["city"],
     }),
@@ -232,7 +231,7 @@ export const missingFieldRegisterData: Array<TypeUserInfo> = [
   },
   {
     case: "Missing required field - address1",
-    payloadData: buildUserData(validAccInfo, {
+    payloadData: buildData(validAccInfo, {
       overrides: generateUniqueEmailAndName(),
       deleteFields: ["address1"],
     }),
@@ -240,28 +239,28 @@ export const missingFieldRegisterData: Array<TypeUserInfo> = [
   },
   {
     case: "Missing required field - country",
-    payloadData: buildUserData(validAccInfo, {
+    payloadData: buildData(validAccInfo, {
       overrides: { ...generateUniqueEmailAndName(), country: "" },
     }),
     message: "Bad request, country parameter is missing in POST request.",
   },
   {
     case: "Missing required field - state",
-    payloadData: buildUserData(validAccInfo, {
+    payloadData: buildData(validAccInfo, {
       overrides: { ...generateUniqueEmailAndName(), state: "" },
     }),
     message: "Bad request, state parameter is missing in POST request.",
   },
   {
     case: "Missing required field - zipcode",
-    payloadData: buildUserData(validAccInfo, {
+    payloadData: buildData(validAccInfo, {
       overrides: { ...generateUniqueEmailAndName(), zipcode: "" },
     }),
     message: "Bad request, zipcode parameter is missing in POST request.",
   },
   {
     case: "Missing required field - mobile_number",
-    payloadData: buildUserData(validAccInfo, {
+    payloadData: buildData(validAccInfo, {
       overrides: generateUniqueEmailAndName(),
       deleteFields: ["mobile_number"],
     }),
@@ -271,7 +270,7 @@ export const missingFieldRegisterData: Array<TypeUserInfo> = [
 
 export const duplicateEmailRegisterData: TypeUserInfo = {
   case: "Duplicate email registration",
-  payloadData: buildUserData(validAccInfo, {
+  payloadData: buildData(validAccInfo, {
     overrides: { email: validAccInfo.email },
   }),
   message: "Email already exists!",
@@ -280,7 +279,7 @@ export const duplicateEmailRegisterData: TypeUserInfo = {
 export const invalidRegisterData: Array<TypeUserInfo> = [
   {
     case: "Invalid email format - string missing domain",
-    payloadData: buildUserData(validAccInfo, {
+    payloadData: buildData(validAccInfo, {
       overrides: {
         email: `est_user_${randomString}@`,
       },
@@ -289,19 +288,19 @@ export const invalidRegisterData: Array<TypeUserInfo> = [
   },
   {
     case: "Invalid email format - missing username",
-    payloadData: buildUserData(validAccInfo, {
+    payloadData: buildData(validAccInfo, {
       overrides: { email: `@demo.abc` },
     }),
     message: "Bad request, invalid email format.",
   },
   {
     case: "Invalid email format - blank email, just spaces",
-    payloadData: buildUserData(validAccInfo, { overrides: { email: "   " } }),
+    payloadData: buildData(validAccInfo, { overrides: { email: "   " } }),
     message: "Bad request, invalid email format.",
   },
   {
     case: "Invalid mobile number format",
-    payloadData: buildUserData(validAccInfo, {
+    payloadData: buildData(validAccInfo, {
       overrides: {
         mobile_number: "invalid_mobile",
       },
@@ -310,21 +309,21 @@ export const invalidRegisterData: Array<TypeUserInfo> = [
   },
   {
     case: "Invalid password format - too short",
-    payloadData: buildUserData(validAccInfo, {
+    payloadData: buildData(validAccInfo, {
       overrides: { password: "pass" },
     }),
     message: "Bad request, invalid password format - too short.",
   },
   {
     case: "Invalid password format - too long",
-    payloadData: buildUserData(validAccInfo, {
+    payloadData: buildData(validAccInfo, {
       overrides: { password: "p".repeat(21) },
     }),
     message: "Bad request, invalid password format - too long.",
   },
   {
     case: "Invalid zipcode format",
-    payloadData: buildUserData(validAccInfo, {
+    payloadData: buildData(validAccInfo, {
       overrides: { zipcode: "invalid_zipcode" },
     }),
     message: "Bad request, invalid zipcode format.",
@@ -367,7 +366,7 @@ export const failureGetUserDetailData: Array<TypeGetUserDetail> = [
 export const successUpdateData: Array<TypeUserInfo> = [
   {
     case: "Correct email + password: Full valid fields",
-    payloadData: buildUserData(validAccInfo, {
+    payloadData: buildData(validAccInfo, {
       overrides: {
         email: validAccInfo.email,
         password: validAccInfo.password,
@@ -376,7 +375,7 @@ export const successUpdateData: Array<TypeUserInfo> = [
   },
   {
     case: "Correct email + password: Valid required fields",
-    payloadData: buildUserData(validAccInfo, {
+    payloadData: buildData(validAccInfo, {
       overrides: {
         email: validAccInfo.email,
         password: validAccInfo.password,
@@ -394,7 +393,7 @@ export const successUpdateData: Array<TypeUserInfo> = [
   },
   {
     case: "Correct email + password: Some valid required fields + optional fields 1",
-    payloadData: buildUserData(validAccInfo, {
+    payloadData: buildData(validAccInfo, {
       overrides: {
         email: validAccInfo.email,
         password: validAccInfo.password,
@@ -408,7 +407,7 @@ export const successUpdateData: Array<TypeUserInfo> = [
   },
   {
     case: "Correct email + password: Some valid required fields + optional fields 2",
-    payloadData: buildUserData(validAccInfo, {
+    payloadData: buildData(validAccInfo, {
       overrides: {
         email: validAccInfo.email,
         password: validAccInfo.password,
@@ -425,19 +424,19 @@ export const successUpdateData: Array<TypeUserInfo> = [
 export const badRequestUpdateData: Array<TypeUserInfo> = [
   {
     case: `Missing field - email`,
-    payloadData: buildUserData(validAccInfo, { deleteFields: ["email"] }),
+    payloadData: buildData(validAccInfo, { deleteFields: ["email"] }),
     code: 400,
     message: "Bad request, email parameter is missing in PUT request.",
   },
   {
     case: `Missing field - password`,
-    payloadData: buildUserData(validAccInfo, { deleteFields: ["password"] }),
+    payloadData: buildData(validAccInfo, { deleteFields: ["password"] }),
     code: 400,
     message: "Bad request, password parameter is missing in PUT request.",
   },
   {
     case: `Missing field - email + password`,
-    payloadData: buildUserData(validAccInfo, {
+    payloadData: buildData(validAccInfo, {
       deleteFields: ["email", "password"],
     }),
     code: 400,
@@ -448,7 +447,7 @@ export const badRequestUpdateData: Array<TypeUserInfo> = [
 export const notFoundUpdateData: Array<TypeUserInfo> = [
   {
     case: `No exist email`,
-    payloadData: buildUserData(validAccInfo, {
+    payloadData: buildData(validAccInfo, {
       overrides: {
         email: `no_exist_email_${randomString}@gmail.test`,
       },
@@ -458,7 +457,7 @@ export const notFoundUpdateData: Array<TypeUserInfo> = [
   },
   {
     case: `Wrong password`,
-    payloadData: buildUserData(validAccInfo, {
+    payloadData: buildData(validAccInfo, {
       overrides: {
         email: validAccInfo.email,
         password: "wrongpassword123",
@@ -469,7 +468,7 @@ export const notFoundUpdateData: Array<TypeUserInfo> = [
   },
   {
     case: `Wrong email - missing domain`,
-    payloadData: buildUserData(validAccInfo, {
+    payloadData: buildData(validAccInfo, {
       overrides: {
         email: validAccInfo.email.split("@")[0],
       },
@@ -479,7 +478,7 @@ export const notFoundUpdateData: Array<TypeUserInfo> = [
   },
   {
     case: `Wrong email - missing username`,
-    payloadData: buildUserData(validAccInfo, {
+    payloadData: buildData(validAccInfo, {
       overrides: {
         email: `@${validAccInfo.email.split("@")[1]}`,
       },
@@ -492,7 +491,7 @@ export const notFoundUpdateData: Array<TypeUserInfo> = [
 export const invalidUpdateData: Array<TypeUserInfo> = [
   {
     case: `Invalid mobile number format`,
-    payloadData: buildUserData(validAccInfo, {
+    payloadData: buildData(validAccInfo, {
       overrides: {
         mobile_number: "invalid_mobile",
       },
@@ -502,7 +501,7 @@ export const invalidUpdateData: Array<TypeUserInfo> = [
   },
   {
     case: `Invalid zipcode format`,
-    payloadData: buildUserData(validAccInfo, {
+    payloadData: buildData(validAccInfo, {
       overrides: { zipcode: "invalid_zipcode" },
     }),
     code: 400,
