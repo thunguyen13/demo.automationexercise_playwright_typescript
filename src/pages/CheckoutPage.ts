@@ -1,5 +1,4 @@
 import { CartProduct, CartTable } from "@components/CartTable";
-import { CheckoutModal } from "@components/CheckoutModal";
 import { BasePage } from "@core/ui/BasePage";
 import { BaseVerification, VerificationOptions } from "@core/ui/BaseVerification";
 import { Locator, Page } from "@playwright/test";
@@ -94,7 +93,7 @@ export class CheckoutPage extends BasePage {
         await BaseVerification.expectWithLog(() => expectFn(actualTotalAmount).toEqual(expectedTotalAmount), errMsg);
     }
 
-    @step("Verify current page is cart page and empty state should be {0}")
+    @step("Verify current page is checkout page")
     async verifyCurrentPage(options: VerificationOptions = {}) {
         const expectedUrl = new RegExp(`${this.PAGE_URL}$`);
         await BaseVerification.verifyCurrentUrl(this.page, expectedUrl, options);
