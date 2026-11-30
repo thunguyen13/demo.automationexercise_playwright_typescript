@@ -1,5 +1,4 @@
 import test from "@playwright/test";
-import { statSync } from "fs";
 import { mkdir, appendFile } from 'fs/promises';
 import path from "path";
 

@@ -1,5 +1,6 @@
 import { BasePage } from "@core/ui/BasePage";
 import { BaseVerification, VerificationOptions } from "@core/ui/BaseVerification";
+import { Download } from "@core/ui/Download";
 import { Locator, Page } from "@playwright/test";
 import { step } from "@utils/logger";
 
@@ -26,6 +27,12 @@ export class PaymentDonePage extends BasePage {
     async clickContinueButton() {
         await this.continueButton.click();
         await this.waitForPageLoad();
+    }
+
+    async clickDownloadInvoiceButton(): Promise<Download> {
+        const download = new Download(this.page);
+        await download.clickToDownload(this.downloadInvoiceButton);
+        return download;
     }
 
     /* ** VERIFICATION METHODS ** */
