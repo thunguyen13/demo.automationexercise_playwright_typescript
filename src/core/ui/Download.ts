@@ -17,6 +17,7 @@ export class Download {
         this.download = await downloadPromise;
 
         console.log(`Download path: ${await this.download.path()}`);
+        console.log(`Downloaded file: ${this.download.suggestedFilename()}`);
 
         return this.download;
     }
@@ -27,7 +28,8 @@ export class Download {
             throw new Error("No download available. Please click to download first.");
 
         await this.download.saveAs(filePath);
-        console.log(`File ${this.download.suggestedFilename} saved as ${filePath}`);
+        
+        console.log(`File ${this.download.suggestedFilename()} saved as ${filePath}`);
     }
 
     @step(`Verify download file successfully with name: {0}`)
