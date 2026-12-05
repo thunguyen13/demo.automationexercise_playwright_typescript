@@ -1,7 +1,7 @@
 import { getEnv } from "@config/env.config";
 import { requiredFields } from "@pages/SignUpInformationPage";
 import { UserInfo } from "@services/AuthService";
-import { buildUserData, generateUniqueEmailAndName } from "@utils/dataHelpers";
+import { buildData, generateUniqueEmailAndName } from "@utils/dataHelpers";
 import { generateUniqueNumberString } from "@utils/helpers";
 
 type Case = {
@@ -42,14 +42,14 @@ export const invalidRegisterData_missingFieldData: Array<Case> = [
     screen: 1,
     expectedFieldError: "email",
     errorMessage: "",
-    data: buildUserData(validAccInfo, { deleteFields: ["email"] }),
+    data: buildData(validAccInfo, { deleteFields: ["email"] }),
   },
   {
     name: "Name field is empty",
     screen: 1,
     expectedFieldError: "name",
     errorMessage: "",
-    data: buildUserData(validAccInfo, { deleteFields: ["name"] }),
+    data: buildData(validAccInfo, { deleteFields: ["name"] }),
   },
   ...requiredFields
     .filter(
@@ -61,7 +61,7 @@ export const invalidRegisterData_missingFieldData: Array<Case> = [
         screen: 2,
         expectedFieldError: field,
         errorMessage: "",
-        data: buildUserData(validAccInfo, {
+        data: buildData(validAccInfo, {
           overrides: generateUniqueEmailAndName(),
           deleteFields: [field],
         }),
@@ -75,7 +75,7 @@ export const invalidRegisterData_invalidFormatField: Array<Case> = [
     screen: 1,
     expectedFieldError: "email",
     errorMessage: "",
-    data: buildUserData(validAccInfo, {
+    data: buildData(validAccInfo, {
       overrides: {
         ...generateUniqueEmailAndName(),
         email: "invalidEmail",
@@ -87,7 +87,7 @@ export const invalidRegisterData_invalidFormatField: Array<Case> = [
     screen: 1,
     expectedFieldError: "email",
     errorMessage: "",
-    data: buildUserData(validAccInfo, {
+    data: buildData(validAccInfo, {
       overrides: {
         ...generateUniqueEmailAndName(),
         email: "invalidEmail@",
@@ -99,7 +99,7 @@ export const invalidRegisterData_invalidFormatField: Array<Case> = [
     screen: 1,
     expectedFieldError: "email",
     errorMessage: "",
-    data: buildUserData(validAccInfo, {
+    data: buildData(validAccInfo, {
       overrides: {
         ...generateUniqueEmailAndName(),
         email: "invalidEmail@demo",
@@ -111,7 +111,7 @@ export const invalidRegisterData_invalidFormatField: Array<Case> = [
     screen: 2,
     expectedFieldError: "password",
     errorMessage: "Password must be at least 6 characters!",
-    data: buildUserData(validAccInfo, {
+    data: buildData(validAccInfo, {
       overrides: { ...generateUniqueEmailAndName(), password: "123" },
     }),
   },
@@ -120,7 +120,7 @@ export const invalidRegisterData_invalidFormatField: Array<Case> = [
     screen: 2,
     expectedFieldError: "password",
     errorMessage: "Password must be at most 20 characters!",
-    data: buildUserData(validAccInfo, {
+    data: buildData(validAccInfo, {
       overrides: { ...generateUniqueEmailAndName(), password: "1".repeat(21) },
     }),
   },
@@ -129,7 +129,7 @@ export const invalidRegisterData_invalidFormatField: Array<Case> = [
     screen: 2,
     expectedFieldError: "mobile_number",
     errorMessage: "Mobile number is not valid!",
-    data: buildUserData(validAccInfo, {
+    data: buildData(validAccInfo, {
       overrides: {
         ...generateUniqueEmailAndName(),
         mobile_number: "invalidNumber",
@@ -141,7 +141,7 @@ export const invalidRegisterData_invalidFormatField: Array<Case> = [
     screen: 2,
     expectedFieldError: "zipcode",
     errorMessage: "Zip code is not valid!",
-    data: buildUserData(validAccInfo, {
+    data: buildData(validAccInfo, {
       overrides: { ...generateUniqueEmailAndName(), zipcode: "12345!" },
     }),
   },
@@ -152,7 +152,7 @@ export const invalidRegisterData_duplicateEmail: Case = {
   screen: 1,
   expectedFieldError: "",
   errorMessage: "Email Address already exist!",
-  data: buildUserData(validAccInfo, {
+  data: buildData(validAccInfo, {
     overrides: generateUniqueEmailAndName(),
   }),
 };

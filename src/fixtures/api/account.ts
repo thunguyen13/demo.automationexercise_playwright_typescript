@@ -2,7 +2,7 @@ import { ApiClient } from "@core/api/ApiClient";
 import { AuthService, UserInfo } from "@services/AuthService";
 import { test as base } from "@playwright/test";
 import { DEFAULT_URL } from "@config/env.config";
-import { buildUserData, generateUniqueEmailAndName } from "@utils/dataHelpers";
+import { buildData, generateUniqueEmailAndName } from "@utils/dataHelpers";
 import { validAccInfo } from "@data/api/account";
 import { BaseValidator } from "@core/api/BaseValidator";
 import { logToFile } from "@utils/logger";
@@ -73,7 +73,7 @@ export const test = base.extend<Fixtures>({
     console.log(`Worker index: ${testInfo.workerIndex}`);
     console.log(`============================================================\n`);
     
-    const userInfo = buildUserData(validAccInfo, {
+    const userInfo = buildData(validAccInfo, {
       overrides: generateUniqueEmailAndName(),
     }) as UserInfo;
 
