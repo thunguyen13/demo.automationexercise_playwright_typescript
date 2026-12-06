@@ -111,3 +111,26 @@
 1. in get/delete/verify api: case field = "" following behaviour of server -> not return Bad request response
 2. in register api: assumption case field = "" for required fields will return Bad request response
 3. Assumption: email must use a public domain (e.g., user@example.com).
+
+# UI
+## Register
+- Screen Sign up
+    - FE check format email => check valid check by browser => assumption: not allow internal email
+    - BE check existed email => error message
+- Screen Sign up information
+    - BE check valid field [email, password, mobile_number, zipcode] => assumption: display error message under field when the field is invalid
+## Login
+- Screen Login
+    - FE check format email => check valid check by browser => assumption: not allow email addresses with single-label domains
+    - BE check existed email & matching password => error message
+## Payment details
+- All field are required => assumption: FE check valid by browser
+- Card number => assumption:
+    - FE check numeric => check valid by browser
+    - BE check validation
+- CVC => assumption: FE check numweric with 3 or 4 digits => check by browser
+- Expiry:
+    - Expiry month => assumption: FE check in range [01,12] => check by browser
+    - Expiry year => assumption: FE check numeric with length = 4 => check by browser
+    - Expiry date => assumption: BE check must not be in the past
+- Backend validation and payment failures are displayed in place of the success message.

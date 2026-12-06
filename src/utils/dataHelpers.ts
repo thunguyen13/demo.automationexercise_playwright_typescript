@@ -18,7 +18,7 @@ export function generateUniqueEmailAndName(): { email: string; name: string } {
  * @param options {overrides: Partial<T>, deleteFields: Array<keyof T>, deleteRemainingFields: boolean} - to define overrides, fields to delete, and whether to delete remaining fields
  * @returns 
  */
-export function buildUserData<T extends object>(
+export function buildData<T extends object>(
   baseObject: T = {} as T,
   options?: {
     overrides?: Partial<T>;
