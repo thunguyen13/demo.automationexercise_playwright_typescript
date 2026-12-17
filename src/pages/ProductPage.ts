@@ -1,6 +1,7 @@
 import { BrandName, ListProduct, MainCategory, SubCategory } from "@components/ListProduct";
 import { BasePage } from "@core/ui/BasePage";
-import { BaseVerification, VerificationOptions } from "@core/ui/BaseVerification";
+import { BaseVerification} from "@core/assertion/BaseVerification";
+import { AssertionOptions } from "@core/assertion/BaseAssertion";
 import { Page } from "@playwright/test";
 import { step } from "@utils/logger";
 
@@ -53,7 +54,7 @@ export class ProductPage extends BasePage {
 
     /* ** VERIFICATION METHODS ** */
     @step("Verifying the search results contain '{0}'")
-    async verifySearchResults(expectedContainsText: string, expectedHasResult: boolean = true, options: VerificationOptions = {}) {
+    async verifySearchResults(expectedContainsText: string, expectedHasResult: boolean = true, options: AssertionOptions = {}) {
         const listProductInfo = await this.listProduct.getAllProductCardInfo();
         const expectedLowerText = expectedContainsText.toLowerCase();
         const expectFn = BaseVerification.getExpect(options.soft);
@@ -82,7 +83,7 @@ export class ProductPage extends BasePage {
         }
     }
 
-    async verifyCurrentPage(isFilteredBy?: FilteredBy, options: VerificationOptions = {}) {
+    async verifyCurrentPage(isFilteredBy?: FilteredBy, options: AssertionOptions = {}) {
         const expectedUrlRegex = new RegExp(`${this.PAGE_URL}$`)
         await BaseVerification.verifyCurrentUrl(this.page, expectedUrlRegex, options);
         if (!isFilteredBy) {

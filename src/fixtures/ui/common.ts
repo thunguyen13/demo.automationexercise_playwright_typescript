@@ -27,7 +27,7 @@ const uiTest = base.extend<UIFixtures>({
 
         await homePage.navigateTo();
         const productCardCount = await listProduct.getProductCardCount();
-        const randomIndexes = getRandomIndexList(productCardCount - 1, randomProductsCount);
+        const randomIndexes = getRandomIndexList(productCardCount, randomProductsCount);
         const addedProduct: CartProduct[] = [];
         for (const index of randomIndexes) {
             await listProduct.clickViewProductButton({index: index});

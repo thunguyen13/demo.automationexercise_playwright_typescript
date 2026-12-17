@@ -1,5 +1,6 @@
 import { BaseComponent } from "@core/ui/BaseComponent";
-import { BaseVerification, VerificationOptions } from "@core/ui/BaseVerification";
+import { BaseVerification } from "@core/assertion/BaseVerification";
+import { AssertionOptions } from "@core/assertion/BaseAssertion";
 import { Locator, Page } from "@playwright/test";
 import { ParsedPrice, parsePrice } from "@utils/helpers";
 import { step } from "@utils/logger";
@@ -96,7 +97,7 @@ export class CartTable extends BaseComponent {
 
     /* ** VERIFICATION METHODS ** */
     @step("Verifying cart table is displayed with correct headers")
-    async verifyCartTableIsDisplayed(options: VerificationOptions = {}) {
+    async verifyCartTableIsDisplayed(options: AssertionOptions = {}) {
         await BaseVerification.verifyElementIsVisible(this.cartInfoTable, options);
         await BaseVerification.verifyText(this.cartInfoTableHeaders.item, this.HEADERS.ITEM, options);
         await BaseVerification.verifyText(this.cartInfoTableHeaders.description, this.HEADERS.DESCRIPTION, options);
@@ -106,12 +107,12 @@ export class CartTable extends BaseComponent {
     }
 
     @step("Verifying cart table is not displayed")
-    async verifyCartTableIsNotDisplayed(options: VerificationOptions = {}) {
+    async verifyCartTableIsNotDisplayed(options: AssertionOptions = {}) {
         await BaseVerification.verifyElementIsHidden(this.cartInfoTable, options);
     }
 
     @step("Verifying products in cart: {0}")
-    async verifyProductsInCart(products: CartProduct[], options: VerificationOptions = {}) {
+    async verifyProductsInCart(products: CartProduct[], options: AssertionOptions = {}) {
         const rows = this.cartInfoTableRows;
         const actualRowCount = await rows.count();
         const expectedRowCount = products.length;
@@ -141,7 +142,7 @@ export class CartTable extends BaseComponent {
         }
     }    
 
-    async verifyProductTotalPrice(product: CartProduct, productRow: Locator, options: VerificationOptions = {}) {
+    async verifyProductTotalPrice(product: CartProduct, productRow: Locator, options: AssertionOptions = {}) {
         const expectFn = BaseVerification.getExpect(options.soft);
         const expectedTotal = this.calTotalPrice(product);
         const totalLocator = this.cartProducts.total(productRow);

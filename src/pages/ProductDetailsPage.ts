@@ -1,7 +1,8 @@
 import { CartModal } from "@components/CartModal";
 import { CardInfo } from "@components/ListProduct";
 import { BasePage } from "@core/ui/BasePage";
-import { BaseVerification, VerificationOptions } from "@core/ui/BaseVerification";
+import { BaseVerification} from "@core/assertion/BaseVerification";
+import { AssertionOptions } from "@core/assertion/BaseAssertion";
 import { Page } from "@playwright/test";
 import { step } from "@utils/logger";
 
@@ -77,7 +78,7 @@ export class ProductDetailsPage extends BasePage {
 
     /* ** VERIFICATION METHODS ** */
     @step("Verifying current page with product details: {0}")
-    async verifyCurrentPage(producDetails: CardInfo, options: VerificationOptions = {}) {
+    async verifyCurrentPage(producDetails: CardInfo, options: AssertionOptions = {}) {
         const expectedUrl = new RegExp(`${this.PAGE_URL}/${producDetails.id}$`);
         await BaseVerification.verifyCurrentUrl(this.page, expectedUrl, options);
         await BaseVerification.verifyPageTitle(this.page, this.PAGE_TITLE, options);
@@ -85,14 +86,14 @@ export class ProductDetailsPage extends BasePage {
     }
 
     @step("Verifying product identity with expected details: {0}")
-    async verifyProductSummary(expected: CardInfo, options: VerificationOptions = {}) {
+    async verifyProductSummary(expected: CardInfo, options: AssertionOptions = {}) {
         await BaseVerification.verifyText(this.productDetails.name, expected.name, options);
         await BaseVerification.verifyText(this.productDetails.price, expected.price, options);
         await BaseVerification.verifyAttribute(this.productDetails.image, "src", expected.imageSrc ?? "", options);
     }
 
     // @step("Verifying product details with expected details: {0}")
-    // async verifyProductDetails(expected: ProductDetails, options: VerificationOptions = {}) {
+    // async verifyProductDetails(expected: ProductDetails, options: AssertionOptions = {}) {
     //     if (Object.keys(expected).length === 0) {
     //         throw new Error("Expected product details cannot be empty");
     //     }
@@ -115,7 +116,7 @@ export class ProductDetailsPage extends BasePage {
     // }
 
     @step("Verifying product details with expected details: {0}")
-    async verifyProductDescription(expected: ProductDescription, options: VerificationOptions = {}) {
+    async verifyProductDescription(expected: ProductDescription, options: AssertionOptions = {}) {
         const expectFn = BaseVerification.getExpect(options.soft);
         const actualProductDetails = await this.getProductDetails();
         if (Object.keys(expected).length === 0) {

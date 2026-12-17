@@ -1,4 +1,4 @@
-import { BaseValidator } from "@core/api/BaseValidator";
+import { BaseValidator } from "@core/assertion/BaseValidator";
 import { test } from "@fixtures/api/account";
 import { UserInfo } from "@services/AuthService";
 import { validAccInfo, failureGetUserDetailData } from "@data/api/account";
@@ -31,10 +31,10 @@ test.describe("Success Get User Detail By Email API", () => {
         delete userDetail.password;
         console.log(`TESTING GET USER DETAILS by email: ${email}`);
         const response = await authService.getUserDetailByEmail({ email });
-        BaseValidator.validateStatusCode(response, successCode);
-        BaseValidator.validateSchema(response, userDetailSchema, { soft: true });
-        BaseValidator.validateFieldValue(response, "responseCode", successCode);
-        BaseValidator.validateObjectContains(response, "user", userDetail);
+        await BaseValidator.validateStatusCode(response, successCode);
+        await BaseValidator.validateSchema(response, userDetailSchema, { soft: true });
+        await BaseValidator.validateFieldValue(response, "responseCode", successCode);
+        await BaseValidator.validateObjectContains(response, "user", userDetail);
     });
 });
 
@@ -46,9 +46,9 @@ test.describe("Failed Get User Detail By Email API", () => {
             };
             console.log(`TESTING GET USER DETAILS with payload: ${JSON.stringify(payloadData.params)}`);
             const response = await apiClient.get(endpoint, payloadData);
-            BaseValidator.validateStatusCode(response, successCode);
-            BaseValidator.validateFieldValue(response, "responseCode", data.code || defaultErrorCode);
-            BaseValidator.validateErrorResponse(response, data.message || defaultErrorMsg);
+            await BaseValidator.validateStatusCode(response, successCode);
+            await BaseValidator.validateFieldValue(response, "responseCode", data.code || defaultErrorCode);
+            await BaseValidator.validateErrorResponse(response, data.message || defaultErrorMsg);
         });
     }
 });
@@ -62,23 +62,23 @@ test.describe("Verify API Get User Detail retrieves error message for unsupporte
     test("Should retrieve error message for unsupported HTTP method: POST", async ({ apiClient }) => {
         console.log(`TESTING GET USER DETAILS with unsupported HTTP method: POST and payload: ${JSON.stringify(payloadData.params)}`);
         const response = await apiClient.post(endpoint, payloadData);
-        BaseValidator.validateStatusCode(response, successCode);
-        BaseValidator.validateFieldValue(response, "responseCode", unsupportedMethodCode);
-        BaseValidator.validateErrorResponse(response, unsupportedMethodMsg);
+        await BaseValidator.validateStatusCode(response, successCode);
+        await BaseValidator.validateFieldValue(response, "responseCode", unsupportedMethodCode);
+        await BaseValidator.validateErrorResponse(response, unsupportedMethodMsg);
     });
     test("Should retrieve error message for unsupported HTTP method: PUT", async ({ apiClient }) => {
         console.log(`TESTING GET USER DETAILS with unsupported HTTP method: PUT and payload: ${JSON.stringify(payloadData.params)}`);
         const response = await apiClient.put(endpoint, payloadData);
-        BaseValidator.validateStatusCode(response, successCode);
-        BaseValidator.validateFieldValue(response, "responseCode", unsupportedMethodCode);
-        BaseValidator.validateErrorResponse(response, unsupportedMethodMsg);
+        await BaseValidator.validateStatusCode(response, successCode);
+        await BaseValidator.validateFieldValue(response, "responseCode", unsupportedMethodCode);
+        await BaseValidator.validateErrorResponse(response, unsupportedMethodMsg);
     });
     test("Should retrieve error message for unsupported HTTP method: DELETE", async ({ apiClient }) => {
         console.log(`TESTING GET USER DETAILS with unsupported HTTP method: DELETE and payload: ${JSON.stringify(payloadData.params)}`);
         const response = await apiClient.delete(endpoint, payloadData);
-        BaseValidator.validateStatusCode(response, successCode);
-        BaseValidator.validateFieldValue(response, "responseCode", unsupportedMethodCode);
-        BaseValidator.validateErrorResponse(response, unsupportedMethodMsg);
+        await BaseValidator.validateStatusCode(response, successCode);
+        await BaseValidator.validateFieldValue(response, "responseCode", unsupportedMethodCode);
+        await BaseValidator.validateErrorResponse(response, unsupportedMethodMsg);
     });
 });
 

@@ -1,6 +1,7 @@
 import { Download as PlaywrightDownload, Locator, Page } from "@playwright/test";
 import { step } from "@utils/logger";
-import { BaseVerification, VerificationOptions } from "@core/ui/BaseVerification";
+import { BaseVerification} from "@core/assertion/BaseVerification";
+import { AssertionOptions } from "@core/assertion/BaseAssertion";
 import { readFile, stat } from "fs/promises";
 
 
@@ -33,7 +34,7 @@ export class Download {
     }
 
     @step(`Verify download file successfully with name: {0}`)
-    async verifyDownload(expectedFileName: string | RegExp, options: VerificationOptions = {}): Promise<void> {
+    async verifyDownload(expectedFileName: string | RegExp, options: AssertionOptions = {}): Promise<void> {
         const expectFn = BaseVerification.getExpect(options.soft);
         if (!this.download)
             throw new Error("No download available. Please click to download first.");
@@ -80,7 +81,7 @@ export class Download {
     }
 
     @step(`Verify downloaded file has expected content: {0}`)
-    async verifyDownloadContent(expectedContent: string|RegExp, options: VerificationOptions = {}): Promise<void> {
+    async verifyDownloadContent(expectedContent: string|RegExp, options: AssertionOptions = {}): Promise<void> {
         if (!this.download)
             throw new Error("No download available. Please click to download first.");
 

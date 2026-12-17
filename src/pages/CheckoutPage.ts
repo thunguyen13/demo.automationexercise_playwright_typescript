@@ -1,6 +1,7 @@
 import { CartProduct, CartTable } from "@components/CartTable";
 import { BasePage } from "@core/ui/BasePage";
-import { BaseVerification, VerificationOptions } from "@core/ui/BaseVerification";
+import { BaseVerification} from "@core/assertion/BaseVerification";
+import { AssertionOptions } from "@core/assertion/BaseAssertion";
 import { Locator, Page } from "@playwright/test";
 import { UserInfo } from "@services/AuthService";
 import { parsePrice } from "@utils/helpers";
@@ -81,7 +82,7 @@ export class CheckoutPage extends BasePage {
     
     /* ** VERIFICATION METHODS ** */
     @step("Verify total amount is correct based on products in cart")
-    async verifyTotalAmount(products: CartProduct[], options: VerificationOptions = {}) {
+    async verifyTotalAmount(products: CartProduct[], options: AssertionOptions = {}) {
         const expectFn = BaseVerification.getExpect(options.soft);
         const expectedTotalAmount = this.calTotalAmount(products);
         const actualTotalAmountText = await this.totalAmount.textContent();
@@ -94,7 +95,7 @@ export class CheckoutPage extends BasePage {
     }
 
     @step("Verify current page is checkout page")
-    async verifyCurrentPage(options: VerificationOptions = {}) {
+    async verifyCurrentPage(options: AssertionOptions = {}) {
         const expectedUrl = new RegExp(`${this.PAGE_URL}$`);
         await BaseVerification.verifyCurrentUrl(this.page, expectedUrl, options);
         await BaseVerification.verifyPageTitle(this.page, this.PAGE_TITLE, options);
@@ -107,7 +108,7 @@ export class CheckoutPage extends BasePage {
     }
 
     @step("Verify address details for {0} address")
-    async verifyAddressDetails(container: CheckoutAddress, expectedDetails: AddressDetails, options: VerificationOptions = {}) {
+    async verifyAddressDetails(container: CheckoutAddress, expectedDetails: AddressDetails, options: AssertionOptions = {}) {
         const expectedTitle = expectedDetails.title ? `${expectedDetails.title}.` : ".";
         const expectedName = `${expectedTitle} ${expectedDetails.firstname} ${expectedDetails.lastname}`;
         await BaseVerification.verifyText(this.info.name(container), expectedName, options);
@@ -131,13 +132,13 @@ export class CheckoutPage extends BasePage {
     }
 
     @step("Verify order message area is displayed")
-    async verifyOrderMessageAreaDisplayed(options: VerificationOptions = {}) {
+    async verifyOrderMessageAreaDisplayed(options: AssertionOptions = {}) {
         await BaseVerification.verifyText(this.orderMsgLabel, this.ORDER_MSG_LABEL, options);
         await BaseVerification.verifyElementIsVisible(this.orderMsgTextArea, options);
     }
 
     @step("Verify order message is correct")
-    async verifyOrderMessage(message: string, options: VerificationOptions = {}) {
+    async verifyOrderMessage(message: string, options: AssertionOptions = {}) {
         const expectFn = BaseVerification.getExpect(options.soft);
         const errMsg = `Expected order message: '${message}', but got: '${await this.orderMsgTextArea.inputValue()}'`;
         await BaseVerification.expectWithLog(() => expectFn(this.orderMsgTextArea).toHaveValue(message), errMsg);

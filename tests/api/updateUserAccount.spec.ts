@@ -1,4 +1,4 @@
-import { BaseValidator } from "@core/api/BaseValidator";
+import { BaseValidator } from "@core/assertion/BaseValidator";
 import { test } from "@fixtures/api/account";
 import { UserInfo } from "@services/AuthService";
 import { validAccInfo, successUpdateData, badRequestUpdateData, notFoundUpdateData, invalidUpdateData } from "@data/api/account";
@@ -31,9 +31,9 @@ test.describe("Verify Success Update API", () => {
             const updateData = data.payloadData;
             console.log(`TESTING UPDATE ACCOUNT with payload: ${JSON.stringify(updateData)}`);
             const response = await authService.updateAccount(updateData);
-            BaseValidator.validateStatusCode(response, successCode);
-            BaseValidator.validateFieldValue(response, "responseCode", successCode);
-            BaseValidator.validateFieldValue(response, "message", successMsg);
+            await BaseValidator.validateStatusCode(response, successCode);
+            await BaseValidator.validateFieldValue(response, "responseCode", successCode);
+            await BaseValidator.validateFieldValue(response, "message", successMsg);
         });
     }
 });
@@ -46,9 +46,9 @@ test.describe("Verify Failed Update API", () => {
             };
             console.log(`TESTING UPDATE ACCOUNT with payload: ${JSON.stringify(payloadData.form)}`);
             const response = await apiClient.put(endpoint, payloadData);
-            BaseValidator.validateStatusCode(response, successCode);
-            BaseValidator.validateFieldValue(response, "responseCode", data.code || badRequestCode);
-            BaseValidator.validateErrorResponse(response, data.message || badRequestMsg);
+            await BaseValidator.validateStatusCode(response, successCode);
+            await BaseValidator.validateFieldValue(response, "responseCode", data.code || badRequestCode);
+            await BaseValidator.validateErrorResponse(response, data.message || badRequestMsg);
         });
     }
     for (const data of notFoundUpdateData) {
@@ -58,9 +58,9 @@ test.describe("Verify Failed Update API", () => {
             };
             console.log(`TESTING UPDATE ACCOUNT with payload: ${JSON.stringify(payloadData.form)}`);
             const response = await apiClient.put(endpoint, payloadData);
-            BaseValidator.validateStatusCode(response, successCode);
-            BaseValidator.validateFieldValue(response, "responseCode", data.code || notFoundCode);
-            BaseValidator.validateErrorResponse(response, data.message || notFoundMsg);
+            await BaseValidator.validateStatusCode(response, successCode);
+            await BaseValidator.validateFieldValue(response, "responseCode", data.code || notFoundCode);
+            await BaseValidator.validateErrorResponse(response, data.message || notFoundMsg);
         });
     }
     for (const data of invalidUpdateData) {
@@ -70,9 +70,9 @@ test.describe("Verify Failed Update API", () => {
             };
             console.log(`TESTING UPDATE ACCOUNT with payload: ${JSON.stringify(payloadData.form)}`);
             const response = await apiClient.put(endpoint, payloadData);
-            BaseValidator.validateStatusCode(response, successCode);
-            BaseValidator.validateFieldValue(response, "responseCode", data.code || badRequestCode);
-            BaseValidator.validateErrorResponse(response, data.message || invalidDataMsg);
+            await BaseValidator.validateStatusCode(response, successCode);
+            await BaseValidator.validateFieldValue(response, "responseCode", data.code || badRequestCode);
+            await BaseValidator.validateErrorResponse(response, data.message || invalidDataMsg);
         });
     }
 });
@@ -88,20 +88,20 @@ test.describe("Verify API Update retrieves error message for unsupported HTTP me
     test("Should retrieve error message for unsupported HTTP method: GET", async ({ apiClient }) => {
         console.log(`TESTING UPDATE ACCOUNT with unsupported HTTP method: GET and payload: ${JSON.stringify(payloadData.form)}`);
         const response = await apiClient.get(endpoint, payloadData);
-        BaseValidator.validateStatusCode(response, unsupportedMethodCode);
-        BaseValidator.validateFieldValue(response, "detail", unsupportedMethodMsg.replace("{method}", "GET"));
+        await BaseValidator.validateStatusCode(response, unsupportedMethodCode);
+        await BaseValidator.validateFieldValue(response, "detail", unsupportedMethodMsg.replace("{method}", "GET"));
     });
     test("Should retrieve error message for unsupported HTTP method: POST", async ({ apiClient }) => {
         console.log(`TESTING UPDATE ACCOUNT with unsupported HTTP method: POST and payload: ${JSON.stringify(payloadData.form)}`);
         const response = await apiClient.post(endpoint, payloadData);
-        BaseValidator.validateStatusCode(response, unsupportedMethodCode);
-        BaseValidator.validateFieldValue(response, "detail", unsupportedMethodMsg.replace("{method}", "POST"));
+        await BaseValidator.validateStatusCode(response, unsupportedMethodCode);
+        await BaseValidator.validateFieldValue(response, "detail", unsupportedMethodMsg.replace("{method}", "POST"));
     });
     test("Should retrieve error message for unsupported HTTP method: DELETE", async ({ apiClient }) => {
         console.log(`TESTING UPDATE ACCOUNT with unsupported HTTP method: DELETE and payload: ${JSON.stringify(payloadData.form)}`);
         const response = await apiClient.delete(endpoint, payloadData);
-        BaseValidator.validateStatusCode(response, unsupportedMethodCode);
-        BaseValidator.validateFieldValue(response, "detail", unsupportedMethodMsg.replace("{method}", "DELETE"));
+        await BaseValidator.validateStatusCode(response, unsupportedMethodCode);
+        await BaseValidator.validateFieldValue(response, "detail", unsupportedMethodMsg.replace("{method}", "DELETE"));
     });
 });
 

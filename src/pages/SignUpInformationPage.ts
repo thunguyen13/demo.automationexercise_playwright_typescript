@@ -1,6 +1,7 @@
 import {  Locator, Page } from "@playwright/test";
 import { BasePage } from "@core/ui/BasePage";
-import { BaseVerification, VerificationOptions } from "@core/ui/BaseVerification";
+import { BaseVerification} from "@core/assertion/BaseVerification";
+import { AssertionOptions } from "@core/assertion/BaseAssertion";
 import { step } from "@utils/logger";
 import { UserInfo } from "@services/AuthService";
 
@@ -145,14 +146,14 @@ export class SignUpInformationPage extends BasePage {
 
     /* ** VERIFICATION METHODS ** */
     @step("Verifying '{0}' form header is displayed correctly")
-    async verifyFormHeader(form: "account" | "address", options: VerificationOptions = {}) {
+    async verifyFormHeader(form: "account" | "address", options: AssertionOptions = {}) {
         const headerLocator = form === "account" ? this.informationForm.headers.first() : this.informationForm.headers.nth(1);
         const headerText = form === "account" ? this.HEADER_TEXT.ACCOUNT_INFORMATION : this.HEADER_TEXT.ADDRESS_INFORMATION;
         await BaseVerification.verifyText(headerLocator, headerText, options);
     }
 
     @step("Verifying current page is information form page")
-    async verifyCurrentPage(options: VerificationOptions = {}) {
+    async verifyCurrentPage(options: AssertionOptions = {}) {
         const expectedUrlRegex = new RegExp(`${this.URL}$`);
         await BaseVerification.verifyCurrentUrl(this.page, expectedUrlRegex, options);
         await BaseVerification.verifyPageTitle(this.page, this.PAGE_TITLE, options);
@@ -162,7 +163,7 @@ export class SignUpInformationPage extends BasePage {
     }
 
     @step("Verifying '{0}' field validation is displayed")
-    async verifyFormFieldIsInvalid(fieldName: string, options: VerificationOptions = {}) {
+    async verifyFormFieldIsInvalid(fieldName: string, options: AssertionOptions = {}) {
         const requiredFieldMap: Record<RequiredFields, Locator> = {
             name: this.informationForm.nameField,
             email: this.informationForm.emailField,
@@ -184,7 +185,7 @@ export class SignUpInformationPage extends BasePage {
     }
 
     @step("Verifying '{0}' field is auto-filled with expected value '{1}'")
-    async verifyAutoFilledData(field: string, expectedValue: string, options: VerificationOptions = {}) {
+    async verifyAutoFilledData(field: string, expectedValue: string, options: AssertionOptions = {}) {
         const autoFilledFieldMap: Record<AutoFilledFields, Locator> = {
             name: this.informationForm.nameField,
             email: this.informationForm.emailField,
@@ -197,7 +198,7 @@ export class SignUpInformationPage extends BasePage {
     }
 
     @step("Verifying email field is disabled")
-    async verifyDisabledEmailField(options: VerificationOptions = {}) {
+    async verifyDisabledEmailField(options: AssertionOptions = {}) {
         const expectFn = BaseVerification.getExpect(options.soft);
         const errorMsg = "Expected email field to be disabled";
         await BaseVerification.expectWithLog(
@@ -207,7 +208,7 @@ export class SignUpInformationPage extends BasePage {
     }
 
     @step("Verifying error message for '{0}' field is displayed correctly")
-    async verifyErrorMessage(fieldName: string, expectedMessage: string, options: VerificationOptions = {}) {
+    async verifyErrorMessage(fieldName: string, expectedMessage: string, options: AssertionOptions = {}) {
         if (!(fieldName in this.errorMessages)) {
             throw new Error(`Invalid field name: ${fieldName}. Valid options are: ${Object.keys(this.errorMessages).join(", ")}.`);
         }

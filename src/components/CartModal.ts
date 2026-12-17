@@ -1,5 +1,6 @@
 import { BaseComponent } from "@core/ui/BaseComponent";
-import { BaseVerification, VerificationOptions } from "@core/ui/BaseVerification";
+import { BaseVerification } from "@core/assertion/BaseVerification";
+import { AssertionOptions } from "@core/assertion/BaseAssertion";
 import { Page } from "@playwright/test";
 import { step } from "@utils/logger";
 
@@ -36,7 +37,7 @@ export class CartModal extends BaseComponent {
 
     /* ** VERIFICATION METHODS ** */
     @step("Verifying the cart modal header text")
-    async verifyCartModalIsVisible(options: VerificationOptions = {}) {
+    async verifyCartModalIsVisible(options: AssertionOptions = {}) {
         await BaseVerification.verifyElementIsVisible(this.cartModal, options);
         await BaseVerification.verifyText(this.cartModalContent.headerText, this.HEADER_TEXT, options);
         await BaseVerification.verifyText(this.cartModalContent.bodyText, this.BODY_TEXT, options);
@@ -45,7 +46,7 @@ export class CartModal extends BaseComponent {
     }
 
     @step("Verifying the cart modal is not visible")
-    async verifyCartModalIsHidden(options: VerificationOptions = {}) {
+    async verifyCartModalIsHidden(options: AssertionOptions = {}) {
         await BaseVerification.verifyElementIsHidden(this.cartModal, options);
     }
 }

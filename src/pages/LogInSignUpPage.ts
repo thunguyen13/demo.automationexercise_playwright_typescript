@@ -1,5 +1,6 @@
 import { BasePage } from "@core/ui/BasePage";
-import { BaseVerification, VerificationOptions } from "@core/ui/BaseVerification";
+import { BaseVerification} from "@core/assertion/BaseVerification";
+import { AssertionOptions } from "@core/assertion/BaseAssertion";
 import { Page } from "@playwright/test";
 import { step } from "@utils/logger";
 
@@ -57,20 +58,20 @@ export class LogInSignUpPage extends BasePage {
 
     /*** VERIFICATION METHODS ***/
     @step("Verifying '{0}' form header is displayed correctly")
-    async verifyFormHeader(form: "login" | "signup", options: VerificationOptions = {}) {
+    async verifyFormHeader(form: "login" | "signup", options: AssertionOptions = {}) {
         const headerLocator = form === "login" ? this.logInForm.header : this.signUpForm.header;
         const headerText = form === "login" ? this.LOGIN_FORM_HEADER_TEXT : this.SIGNUP_FORM_HEADER_TEXT;
         await BaseVerification.verifyText(headerLocator, headerText, options);
     }
 
     @step("Verifying error message for '{0}' form is displayed correctly")
-    async verifyErrorMessage(form: "login" | "signup", expectedMessage: string, options: VerificationOptions = {}) {
+    async verifyErrorMessage(form: "login" | "signup", expectedMessage: string, options: AssertionOptions = {}) {
         const errorMessageLocator = form === "login" ? this.logInForm.errorMessage : this.signUpForm.errorMessage;
         await BaseVerification.verifyText(errorMessageLocator, expectedMessage, options);
     }
 
     @step("Verifying current page is 'Login' or 'Signup' page")
-    async verifyCurrentPage(options: VerificationOptions = {}) {
+    async verifyCurrentPage(options: AssertionOptions = {}) {
         const expectedUrlRegex = new RegExp(`${this.LOGIN_URL}$|${this.SIGNUP_URL}$`);
         await BaseVerification.verifyCurrentUrl(this.page, expectedUrlRegex, options);
         await BaseVerification.verifyPageTitle(this.page, this.PAGE_TITLE, options);
@@ -80,7 +81,7 @@ export class LogInSignUpPage extends BasePage {
     }
 
     @step("Verifying '{0}' field validation for log in form is displayed correctly")
-    async verifyLoginFormFieldIsInvalid(field: string, options: VerificationOptions = {}) {
+    async verifyLoginFormFieldIsInvalid(field: string, options: AssertionOptions = {}) {
         const loginRequiredFieldMap = {
             email: this.logInForm.emailField,
             password: this.logInForm.passwordField,
@@ -93,7 +94,7 @@ export class LogInSignUpPage extends BasePage {
     }
 
     @step("Verifying '{0}' field validation for sign up form is displayed correctly")
-    async verifySignUpFormFieldIsInvalid(field: string, options: VerificationOptions = {}) {
+    async verifySignUpFormFieldIsInvalid(field: string, options: AssertionOptions = {}) {
         const signupRequiredFieldMap = {
             name: this.signUpForm.nameField,
             email: this.signUpForm.emailField,

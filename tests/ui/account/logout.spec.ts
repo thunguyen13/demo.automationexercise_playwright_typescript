@@ -1,7 +1,6 @@
 import { LogInSignUpPage } from "@pages/LogInSignUpPage";
 import { test } from "@fixtures/ui/common";
 import { validAccInfo } from "@data/ui/account";
-import { BaseValidator } from "@core/api/BaseValidator";
 import { getRequiredField } from "@utils/helpers";
 import { HomePage } from "@pages/HomePage";
 

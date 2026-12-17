@@ -1,5 +1,4 @@
 import { CartProduct } from '@components/CartTable';
-import { BaseValidator } from "@core/api/BaseValidator";
 import { validAccInfo } from "@data/ui/account";
 import { test } from "@fixtures/ui/common";
 import { CartPage } from "@pages/CartPage";

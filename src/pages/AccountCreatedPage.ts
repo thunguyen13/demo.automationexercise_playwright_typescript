@@ -1,5 +1,6 @@
 import { BasePage } from "@core/ui/BasePage";
-import { BaseVerification, VerificationOptions } from "@core/ui/BaseVerification";
+import { BaseVerification} from "@core/assertion/BaseVerification";
+import { AssertionOptions } from "@core/assertion/BaseAssertion";
 import { Page } from "@playwright/test";
 import { step } from "@utils/logger";
 
@@ -34,14 +35,14 @@ export class AccountCreatedPage extends BasePage {
 
     /*** VERIFICATION METHODS ***/
     @step("Verifying the content of the Account Created page with expected header and messages")
-    async verifyPageContent(options: VerificationOptions = {}) {
+    async verifyPageContent(options: AssertionOptions = {}) {
         for (let i = 0; i < this.MESSAGES.length; i++) {
             await BaseVerification.verifyText(this.textLocators.messages.nth(i), this.MESSAGES[i], options);
         }
     }
 
     @step("Verifying the current page is the Account Created page with expected URL, title, and header")
-    async verifyCurrentPage(options: VerificationOptions = {}) {
+    async verifyCurrentPage(options: AssertionOptions = {}) {
         const expectedUrlRegex = new RegExp(`${this.PAGE_URL}$`);
         await BaseVerification.verifyCurrentUrl(this.page, expectedUrlRegex, options);
         await BaseVerification.verifyPageTitle(this.page, this.PAGE_TITLE, options);

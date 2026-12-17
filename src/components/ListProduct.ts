@@ -1,4 +1,5 @@
-import { BaseVerification, VerificationOptions } from "@core/ui/BaseVerification";
+import { BaseVerification } from "@core/assertion/BaseVerification";
+import { AssertionOptions } from "@core/assertion/BaseAssertion";
 import { Locator, Page } from "@playwright/test";
 import { step } from "@utils/logger";
 import { CartModal } from "./CartModal";
@@ -164,13 +165,13 @@ export class ListProduct extends BaseComponent{
 
     /* ** VERIFICATION METHODS ** */
     @step("Verifying the header text is '{0}'")
-    async verifyHeaderText(expectedHeader: string, options: VerificationOptions = {}) {
+    async verifyHeaderText(expectedHeader: string, options: AssertionOptions = {}) {
         console.log(`Verifying header text is '${expectedHeader}'`);
         await BaseVerification.verifyText(this.headerList, expectedHeader, options);
     }
 
     @step("Verifying the product card info with '{0}' matches the overlay content with '{1}'")
-    async verifyProductMatch(cardData: CardInfo, overlayData: CardOverlayInfo, options: VerificationOptions = {}) {
+    async verifyProductMatch(cardData: CardInfo, overlayData: CardOverlayInfo, options: AssertionOptions = {}) {
         const expectFn = BaseVerification.getExpect(options.soft);
         const errorNameMsg = `Expected product name on card "${cardData.name}" to match overlay "${overlayData.name}"`;
         await BaseVerification.expectWithLog(() => expectFn(cardData.name, errorNameMsg).toEqual(overlayData.name), errorNameMsg);

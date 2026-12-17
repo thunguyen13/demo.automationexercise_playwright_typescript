@@ -1,24 +1,7 @@
-import { expect, Locator, Page } from "@playwright/test";
+import { Locator, Page } from "@playwright/test";
+import { AssertionOptions, BaseAssertion } from "@core/assertion/BaseAssertion";
 
-export type VerificationOptions = {
-    timeout?: number;
-    soft?: boolean;
-};
-
-
-export class BaseVerification {
-
-    static getExpect(soft: boolean = false) {
-        return soft ? expect.soft : expect;
-    }
-
-    static async expectWithLog(
-        expectation: () => Promise<void> | void,
-        message: string,
-    ): Promise<void> {
-        await expectation();
-        console.log(`[VERIFICATION] => PASSED: ${message}`);
-    }
+export class BaseVerification extends BaseAssertion{
 
     /**
      * To verify the title of the page
@@ -26,7 +9,7 @@ export class BaseVerification {
      * @param expectedTitle - expected title of the page
      * @param options - Optional parameters for verification
      */
-    static async verifyPageTitle(page: Page, expectedTitle: string, options: VerificationOptions = {}) {
+    static async verifyPageTitle(page: Page, expectedTitle: string, options: AssertionOptions = {}) {
         const expectFn = this.getExpect(options.soft);
         const errorMsg = `Expected page title to be "${expectedTitle}"`;
         await this.expectWithLog(() => expectFn(page, errorMsg).toHaveTitle(expectedTitle, { timeout: options.timeout }), `${errorMsg}`);
@@ -38,7 +21,7 @@ export class BaseVerification {
      * @param expectedText - expected text of the locator
      * @param options - Optional parameters for verification
      */
-    static async verifyText(locator: Locator, expectedText: string | RegExp, options: VerificationOptions = {}) {
+    static async verifyText(locator: Locator, expectedText: string | RegExp, options: AssertionOptions = {}) {
         const expectFn = this.getExpect(options.soft);
         await this.verifyElementIsVisible(locator, options);
         const errorHaveTextMsg = `Expected locator "${locator.toString()}" to have text "${expectedText}"`;
@@ -51,7 +34,7 @@ export class BaseVerification {
      * @param expectedUrl - expected URL of the page
      * @param options - Optional parameters for verification
      */
-    static async verifyCurrentUrl(page: Page, expectedUrl: string | RegExp, options: VerificationOptions = {}) {
+    static async verifyCurrentUrl(page: Page, expectedUrl: string | RegExp, options: AssertionOptions = {}) {
         const expectFn = this.getExpect(options.soft);
         const errorMsg = `Expected current URL to match "${expectedUrl}"`;
         await this.expectWithLog(() => expectFn(page, errorMsg).toHaveURL(expectedUrl, { timeout: options.timeout }), errorMsg);
@@ -62,7 +45,7 @@ export class BaseVerification {
      * @param fieldLocator - playwright locator object
      * @param options - Optional parameters for verification
      */
-    static async verifyFieldIsInvalid(fieldLocator: Locator, options: VerificationOptions = {}) {
+    static async verifyFieldIsInvalid(fieldLocator: Locator, options: AssertionOptions = {}) {
         const expectFn = this.getExpect(options.soft);
         const errorMsg = `Expected field "${fieldLocator.toString()}" to be invalid (validated by browser)`;
         const isInvalid = await fieldLocator.evaluate(el => el.matches(":invalid"), { timeout: options.timeout });
@@ -75,40 +58,40 @@ export class BaseVerification {
      * @param expectedValue - expected value of the field
      * @param options - Optional parameters for verification
      */
-    static async verifyFieldValue(fieldLocator: Locator, expectedValue: string, options: VerificationOptions = {}) {
+    static async verifyFieldValue(fieldLocator: Locator, expectedValue: string, options: AssertionOptions = {}) {
         const expectFn = this.getExpect(options.soft);
         await this.verifyElementIsVisible(fieldLocator, options);
         const errorMsg = `Expected field "${fieldLocator.toString()}" to have value "${expectedValue}"`;
         await this.expectWithLog(() => expectFn(fieldLocator, errorMsg).toHaveValue(expectedValue, { timeout: options.timeout }), errorMsg);
     }
 
-    static async verifyElementIsVisible(locator: Locator, options: VerificationOptions = {}) {
+    static async verifyElementIsVisible(locator: Locator, options: AssertionOptions = {}) {
         const expectFn = this.getExpect(options.soft);
         const errorMsg = `Expected locator "${locator.toString()}" to be visible`;
         await this.expectWithLog(() => expectFn(locator, errorMsg).toBeVisible({ timeout: options.timeout }), errorMsg);
     }
 
-    static async verifyElementIsHidden(locator: Locator, options: VerificationOptions = {}) {
+    static async verifyElementIsHidden(locator: Locator, options: AssertionOptions = {}) {
         const expectFn = this.getExpect(options.soft);
         const errorMsg = `Expected locator "${locator.toString()}" to be hidden`;
         await this.expectWithLog(() => expectFn(locator, errorMsg).toBeHidden({ timeout: options.timeout }), errorMsg);
     }
 
-    static async verifyAttribute(locator: Locator, attributeName: string, expectedValue: string | RegExp, options: VerificationOptions = {}) {
+    static async verifyAttribute(locator: Locator, attributeName: string, expectedValue: string | RegExp, options: AssertionOptions = {}) {
         const expectFn = this.getExpect(options.soft);
         await this.verifyElementIsVisible(locator, options);
         const errorAttributeMsg = `Expected locator "${locator.toString()}" to have attribute "${attributeName}" with value "${expectedValue}"`;
         await this.expectWithLog(() => expectFn(locator, errorAttributeMsg).toHaveAttribute(attributeName, expectedValue, { timeout: options.timeout }), errorAttributeMsg);
     }
 
-    static async verifyElementCssProperty(locator: Locator, propertyName: string, expectedValue: string | RegExp, options: VerificationOptions = {}) {
+    static async verifyElementCssProperty(locator: Locator, propertyName: string, expectedValue: string | RegExp, options: AssertionOptions = {}) {
         const expectFn = this.getExpect(options.soft);
         await this.verifyElementIsVisible(locator, options);
         const errorCssPropertyMsg = `Expected locator "${locator.toString()}" to have CSS property "${propertyName}" with value "${expectedValue}"`;
         await this.expectWithLog(() => expectFn(locator, errorCssPropertyMsg).toHaveCSS(propertyName, expectedValue, { timeout: options.timeout }), errorCssPropertyMsg);
     }
 
-    static async verifyElementHasAttribute(locator: Locator, attributeName: string, attributeValue: string | RegExp, options: VerificationOptions = {}) {
+    static async verifyElementHasAttribute(locator: Locator, attributeName: string, attributeValue: string | RegExp, options: AssertionOptions = {}) {
         const expectFn = this.getExpect(options.soft);
         await this.verifyElementIsVisible(locator, options);
         const errorAttributeMsg = `Expected locator "${locator.toString()}" to have attribute "${attributeName}"`;

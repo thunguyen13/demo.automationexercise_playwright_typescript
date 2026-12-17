@@ -1,5 +1,6 @@
 import { BaseComponent } from "@core/ui/BaseComponent";
-import { BaseVerification, VerificationOptions } from "@core/ui/BaseVerification";
+import { BaseVerification } from "@core/assertion/BaseVerification";
+import { AssertionOptions } from "@core/assertion/BaseAssertion";
 import { Page } from "@playwright/test";
 import { step } from "@utils/logger";
 
@@ -48,12 +49,12 @@ export class Header extends BaseComponent {
      * @param options - Optional parameters for verification
      */
     @step("Verifying that the menu item: '{0}' is visible")
-    async verifyItemIsVisible(item: keyof typeof this.menuItems, options: VerificationOptions = {}) {
+    async verifyItemIsVisible(item: keyof typeof this.menuItems, options: AssertionOptions = {}) {
         await BaseVerification.verifyElementIsVisible(this.menuItems[item], options);
     }
 
     @step("Verifying that the menu item: '{0}' is hidden")
-    async verifyItemIsHidden(item: keyof typeof this.menuItems, options: VerificationOptions = {}) {
+    async verifyItemIsHidden(item: keyof typeof this.menuItems, options: AssertionOptions = {}) {
         await BaseVerification.verifyElementIsHidden(this.menuItems[item], options);
     }
 
@@ -63,12 +64,12 @@ export class Header extends BaseComponent {
      * @param options - Optional parameters for verification
      */
     @step("Verifying that the menu item: '{0}' is not visible")
-    async verifyLoggedInAsText(expectedUserName: string, options: VerificationOptions = {}) {
+    async verifyLoggedInAsText(expectedUserName: string, options: AssertionOptions = {}) {
         const expectedText = `${this.loggedInAsText} ${expectedUserName}`;
         await BaseVerification.verifyText(this.menuItems.loggedInAs, expectedText, options);
     }
 
-    async verifyItemIsSelected(item: keyof typeof this.menuItems, options: VerificationOptions = {}) {
+    async verifyItemIsSelected(item: keyof typeof this.menuItems, options: AssertionOptions = {}) {
         const property = "color";
         const expectedValue = "rgb(255, 165, 0)"; // Orange color
         await BaseVerification.verifyElementCssProperty(this.menuItems[item], property, expectedValue, options);
