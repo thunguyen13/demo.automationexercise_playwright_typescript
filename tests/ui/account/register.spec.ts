@@ -24,8 +24,8 @@ test.describe("Registration flow with valid data", () => {
         await logInSignUpPage.navigateTo("signup");
         await logInSignUpPage.signup(validName, validEmail);
         await signUpInformationPage.fillInformationForm(validAccInfo);
-        await signUpInformationPage.submitInformationForm();
         trackUserForCleanup({ email: validEmail, password: validPassword });
+        await signUpInformationPage.submitInformationForm();
         await accountCreatedPage.verifyCurrentPage();
         await accountCreatedPage.verifyPageContent();
         await accountCreatedPage.clickContinue();
@@ -78,8 +78,8 @@ test.describe("Registration flow with empty required fields", () => {
                 await logInSignUpPage.verifyCurrentPage();
             } else if (screen === 2) {
                 await signUpInformationPage.fillInformationForm(signupData);
-                await signUpInformationPage.submitInformationForm();
                 trackUserForCleanup({email: email, password: password});
+                await signUpInformationPage.submitInformationForm();
                 await signUpInformationPage.verifyFormFieldIsInvalid(expectedFieldError);
                 await signUpInformationPage.verifyCurrentPage();
                 trackUserForCleanup({email: null, password: null});
@@ -133,8 +133,8 @@ test.describe("Registration flow with invalid form data", () => {
                 await logInSignUpPage.verifyCurrentPage();
             } else if (screen === 2) {
                 await signUpInformationPage.fillInformationForm(signupData);
-                await signUpInformationPage.submitInformationForm();
                 trackUserForCleanup({email: email, password: password});
+                await signUpInformationPage.submitInformationForm();
                 await signUpInformationPage.verifyErrorMessage(expectedFieldError, errorMessage);
                 await signUpInformationPage.verifyCurrentPage();
                 trackUserForCleanup({email: null, password: null});
