@@ -47,7 +47,7 @@ export default defineConfig({
 
     screenshot: 'on',
 
-    video: 'on',
+    video: process.env.CI ? 'retain-on-failure-and-retries' : 'on',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'retain-on-failure',
