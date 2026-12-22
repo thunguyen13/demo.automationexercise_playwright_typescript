@@ -1,9 +1,34 @@
 [
-    { "keyword": " ", "hasResult": true },
-    { "keyword": "a", "hasResult": true },
-    { "keyword": "abc", "hasResult": false },
-    { "keyword": "TOP", "hasResult": true },
-    { "keyword": "en top", "hasResult": true },
-    { "keyword": "!Top", "hasResult": false },
-    { "keyword": "  top", "hasResult": false }
+    {
+        "keyword": " ",
+        "hasResult": true
+    },
+    {
+        "keyword": "a",
+        "hasResult": true
+    },
+    {
+        "keyword": "abc",
+        "hasResult": false
+    },
+    {
+        "keyword": "TOP",
+        "hasResult": true,
+        "knownIssue": {
+            "kind": "defect",
+            "reason": "Expects all results whose names contain 'top' in a case-insensitive manner, but some results have names that do not contain 'top'"
+        }
+    },
+    {
+        "keyword": "en top",
+        "hasResult": true
+    },
+    {
+        "keyword": "!Top",
+        "hasResult": false
+    },
+    {
+        "keyword": "  top",
+        "hasResult": false
+    }
 ]

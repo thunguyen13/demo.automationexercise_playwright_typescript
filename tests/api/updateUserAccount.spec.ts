@@ -2,6 +2,7 @@ import { BaseValidator } from "@core/assertion/BaseValidator";
 import { test } from "@fixtures/api/account";
 import { UserInfo } from "@services/AuthService";
 import { validAccInfo, successUpdateData, badRequestUpdateData, notFoundUpdateData, invalidUpdateData } from "@data/api/account";
+import { knownIssueMeta } from "@utils/dataHelpers";
 
 const endpoint = "/updateAccount";
 const testUser: UserInfo = validAccInfo;
@@ -64,7 +65,9 @@ test.describe("Verify Failed Update API", () => {
         });
     }
     for (const data of invalidUpdateData) {
-        test(`Should retrieve error message for data: ${data.case}`, async ({ apiClient }) => {
+        test(`Should retrieve error message for data: ${data.case}`, knownIssueMeta(data.knownIssue), async ({ apiClient }) => {
+            test.fail(!!data.knownIssue, data.knownIssue?.reason);
+
             const payloadData = {
                 form: data.payloadData
             };

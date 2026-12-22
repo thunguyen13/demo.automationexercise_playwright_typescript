@@ -39,7 +39,7 @@
     b. has valid + full data
     c. has valid + required data + some optional data: [required: email, password, name, lastname, firstname, city, address1, country, state, zipcode, mobile_number, (title, birth, company, address2)]
 2. Failure:
-    a. Lack of required data
+    a. Lack of required data => not mentioned => assumption required all, result is 400 + Bad request
         - email
         - password
         - name
@@ -102,11 +102,11 @@
     a. No exist email
     b. Invalid email
         - blank
-        - lack of username/domain   => assumption check email format by front end => result Not Found
+        - lack of username/domain   => assumption check email format strictly in register API => result Not Found
     c. Unsupported method
         - post
         - put
-        - delete 
+        - delete
 ## Note:
 1. in get/delete/verify api: case field = "" following behaviour of server -> not return Bad request response
 2. in register api: assumption case field = "" for required fields will return Bad request response

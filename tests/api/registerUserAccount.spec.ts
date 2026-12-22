@@ -3,6 +3,7 @@ import { CleanUpUser, test } from "@fixtures/api/account";
 import { getValueFieldByPath } from "@utils/helpers";
 import { duplicateEmailRegisterData, invalidRegisterData, missingFieldRegisterData, validRegisterData } from "@data/api/account";
 import { ApiResponse } from "@core/api/ApiClient";
+import { knownIssueMeta } from "@utils/dataHelpers";
 
 
 const successCode = 200;
@@ -32,42 +33,52 @@ test.describe('Register Success', () => {
 
 test.describe('Register Failure - Bad Request: Missing/Invalid Field', () => {
     for (const data of missingFieldRegisterData) {
-        test(`Should fail to register with: ${data.case}`, async ({ authService, trackUserForCleanup }) => {
-            const errorMsg = data.message || "Bad request, missing required fields in POST request.";
-            console.log(`TESTING REGISTRATION ACCOUNT with payload data: ${JSON.stringify(data.payloadData)}`);
-            const response = await authService.createAccount(data.payloadData);
-            // Check if account was created and register for cleanup
-            trackUserForCleanUpIfCreated(
-                response, 
-                {
-                    email: data.payloadData.email!,
-                    password: data.payloadData.password!,
-                }, 
-                trackUserForCleanup
-            );
-            await BaseValidator.validateStatusCode(response, successCode);
-            await BaseValidator.validateFieldValue(response, "responseCode", badRequestCode);
-            await BaseValidator.validateErrorResponse(response, errorMsg);
-        });
+        test(`Should fail to register with: ${data.case}`,
+            knownIssueMeta(data.knownIssue),
+            async ({ authService, trackUserForCleanup }) => {
+                test.fail(!!data.knownIssue, data.knownIssue?.reason);
+
+                const errorMsg = data.message || "Bad request, missing required fields in POST request.";
+                console.log(`TESTING REGISTRATION ACCOUNT with payload data: ${JSON.stringify(data.payloadData)}`);
+                const response = await authService.createAccount(data.payloadData);
+                // Check if account was created and register for cleanup
+                trackUserForCleanUpIfCreated(
+                    response, 
+                    {
+                        email: data.payloadData.email!,
+                        password: data.payloadData.password!,
+                    }, 
+                    trackUserForCleanup
+                );
+                await BaseValidator.validateStatusCode(response, successCode);
+                await BaseValidator.validateFieldValue(response, "responseCode", badRequestCode);
+                await BaseValidator.validateErrorResponse(response, errorMsg);
+            }
+        );
     };
     for (const data of invalidRegisterData) {
-        test(`Should fail to register with: ${data.case}`, async ({ authService, trackUserForCleanup }) => {
-            const errorMsg = data.message || "Bad request, invalid field format.";
-            console.log(`TESTING REGISTRATION ACCOUNT with payload data: ${JSON.stringify(data.payloadData)}`);
-            const response = await authService.createAccount(data.payloadData);
-            // Check if account was created and register for cleanup
-            trackUserForCleanUpIfCreated(
-                response, 
-                {
-                    email: data.payloadData.email!,
-                    password: data.payloadData.password!,
-                }, 
-                trackUserForCleanup
-            );
-            await BaseValidator.validateStatusCode(response, successCode);
-            await BaseValidator.validateFieldValue(response, "responseCode", badRequestCode);
-            await BaseValidator.validateErrorResponse(response, errorMsg); 
-        });
+        test(`Should fail to register with: ${data.case}`,
+            knownIssueMeta(data.knownIssue),
+            async ({ authService, trackUserForCleanup }) => {
+                test.fail(!!data.knownIssue, data.knownIssue?.reason);
+
+                const errorMsg = data.message || "Bad request, invalid field format.";
+                console.log(`TESTING REGISTRATION ACCOUNT with payload data: ${JSON.stringify(data.payloadData)}`);
+                const response = await authService.createAccount(data.payloadData);
+                // Check if account was created and register for cleanup
+                trackUserForCleanUpIfCreated(
+                    response, 
+                    {
+                        email: data.payloadData.email!,
+                        password: data.payloadData.password!,
+                    }, 
+                    trackUserForCleanup
+                );
+                await BaseValidator.validateStatusCode(response, successCode);
+                await BaseValidator.validateFieldValue(response, "responseCode", badRequestCode);
+                await BaseValidator.validateErrorResponse(response, errorMsg); 
+            }
+        );
     };
 });
 

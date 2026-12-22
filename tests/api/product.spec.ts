@@ -1,5 +1,6 @@
 import { BaseValidator } from "@core/assertion/BaseValidator";
 import { test } from "@fixtures/api/product";
+import { KnownIssue, knownIssueMeta } from "@utils/dataHelpers";
 import { getDataFromJsonFile } from "@utils/fileHandling";
 import {
   allProductsListSchema,
@@ -123,10 +124,13 @@ test.describe("Search Product API", () => {
   type SearchProductRecord = {
     keyword: string;
     hasResult: boolean;
+    knownIssue?: KnownIssue
   };
   const records: SearchProductRecord[] = getDataFromJsonFile<SearchProductRecord[]>("api/searchProduct.json");
   for (const record of records) {
-    test(`Should retrieve searched products by name "${record.keyword}"`, async ({ productService }) => {
+    test(`Should retrieve searched products by name "${record.keyword}"`, knownIssueMeta(record.knownIssue), async ({ productService }) => {
+      test.fail(!!record.knownIssue, `Know issue: ${record.knownIssue?.reason}`);
+
       const response = await productService.postSearchProducts({ search_product: record.keyword });
       await BaseValidator.validateStatusCode(response, successCode);
       await BaseValidator.validateFieldValue(response, "responseCode", successCode);

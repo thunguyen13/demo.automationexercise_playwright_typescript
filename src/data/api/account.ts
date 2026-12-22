@@ -1,5 +1,5 @@
 import { UserInfo } from "@services/AuthService";
-import { buildData, generateUniqueEmailAndName } from "@utils/dataHelpers";
+import { buildData, generateUniqueEmailAndName, KnownIssue } from "@utils/dataHelpers";
 import { generateUniqueNumberString } from "@utils/helpers";
 
 const randomString = generateUniqueNumberString(100, 999, true);
@@ -13,6 +13,7 @@ type TypeLogin = {
     pass?: string;
   };
   message?: string;
+  knownIssue?: KnownIssue;
 };
 
 type TypeUserInfo = {
@@ -20,6 +21,7 @@ type TypeUserInfo = {
   payloadData: Partial<UserInfo>;
   code?: number;
   message?: string;
+  knownIssue?: KnownIssue;
 };
 
 type TypeGetUserDetail = {
@@ -27,6 +29,26 @@ type TypeGetUserDetail = {
   payloadData: { email?: string };
   code?: number;
   message?: string;
+  knownIssue?: KnownIssue;
+};
+
+export const ISSUES: Record<string, KnownIssue> = {
+  USER_INFO_FORMAT: {
+    kind: "assumption",
+    reason: 'Expects 400 + "Bad request. Invalid <field>."; not in site spec. See docs.md > API > Register > 2b',
+  },
+  USER_INFO_REQUIRED: {
+    kind: "assumption",
+    reason: 'Expects 400 + "Bad request. <field> parameter is missing in POST request."; not in site spec. See docs.md > API > Register > 2a',
+  },
+  GET_DETAIL_BAD_EMAIL: {
+    kind: "assumption",
+    reason: "Expects 404 + Not Found for blank email; not in site spec. See docs.md > API > Get > 2b",
+  },
+  GET_DETAIL_SHAPE: {
+    kind: "assumption", 
+    reason: "Expects user detail = user info + id, no password; shape not in site spec. See docs.md > API > Get > 1",
+  },
 };
 
 export const validAccInfo: UserInfo = {
@@ -243,6 +265,7 @@ export const missingFieldRegisterData: Array<TypeUserInfo> = [
       overrides: { ...generateUniqueEmailAndName(), country: "" },
     }),
     message: "Bad request, country parameter is missing in POST request.",
+    knownIssue: ISSUES.USER_INFO_REQUIRED
   },
   {
     case: "Missing required field - state",
@@ -250,6 +273,7 @@ export const missingFieldRegisterData: Array<TypeUserInfo> = [
       overrides: { ...generateUniqueEmailAndName(), state: "" },
     }),
     message: "Bad request, state parameter is missing in POST request.",
+    knownIssue: ISSUES.USER_INFO_REQUIRED
   },
   {
     case: "Missing required field - zipcode",
@@ -257,6 +281,7 @@ export const missingFieldRegisterData: Array<TypeUserInfo> = [
       overrides: { ...generateUniqueEmailAndName(), zipcode: "" },
     }),
     message: "Bad request, zipcode parameter is missing in POST request.",
+    knownIssue: ISSUES.USER_INFO_REQUIRED
   },
   {
     case: "Missing required field - mobile_number",
@@ -285,6 +310,7 @@ export const invalidRegisterData: Array<TypeUserInfo> = [
       },
     }),
     message: "Bad request, invalid email format.",
+    knownIssue: ISSUES.USER_INFO_FORMAT,
   },
   {
     case: "Invalid email format - missing username",
@@ -292,11 +318,13 @@ export const invalidRegisterData: Array<TypeUserInfo> = [
       overrides: { email: `@demo.abc` },
     }),
     message: "Bad request, invalid email format.",
+    knownIssue: ISSUES.USER_INFO_FORMAT,
   },
   {
     case: "Invalid email format - blank email, just spaces",
     payloadData: buildData(validAccInfo, { overrides: { email: "   " } }),
     message: "Bad request, invalid email format.",
+    knownIssue: ISSUES.USER_INFO_FORMAT,
   },
   {
     case: "Invalid mobile number format",
@@ -306,6 +334,7 @@ export const invalidRegisterData: Array<TypeUserInfo> = [
       },
     }),
     message: "Bad request, invalid mobile number format.",
+    knownIssue: ISSUES.USER_INFO_FORMAT,
   },
   {
     case: "Invalid password format - too short",
@@ -313,6 +342,7 @@ export const invalidRegisterData: Array<TypeUserInfo> = [
       overrides: { password: "pass" },
     }),
     message: "Bad request, invalid password format - too short.",
+    knownIssue: ISSUES.USER_INFO_FORMAT,
   },
   {
     case: "Invalid password format - too long",
@@ -320,6 +350,7 @@ export const invalidRegisterData: Array<TypeUserInfo> = [
       overrides: { password: "p".repeat(21) },
     }),
     message: "Bad request, invalid password format - too long.",
+    knownIssue: ISSUES.USER_INFO_FORMAT,
   },
   {
     case: "Invalid zipcode format",
@@ -327,6 +358,7 @@ export const invalidRegisterData: Array<TypeUserInfo> = [
       overrides: { zipcode: "invalid_zipcode" },
     }),
     message: "Bad request, invalid zipcode format.",
+    knownIssue: ISSUES.USER_INFO_FORMAT,
   },
 ];
 
@@ -348,6 +380,7 @@ export const failureGetUserDetailData: Array<TypeGetUserDetail> = [
     payloadData: { email: "" },
     code: 404,
     message: "Account not found with this email, try another email!",
+    knownIssue: ISSUES.GET_DETAIL_BAD_EMAIL,
   },
   {
     case: `Invalid email format - missing domain`,
@@ -498,6 +531,7 @@ export const invalidUpdateData: Array<TypeUserInfo> = [
     }),
     code: 400,
     message: "Bad request, invalid mobile number.",
+    knownIssue: ISSUES.USER_INFO_FORMAT,
   },
   {
     case: `Invalid zipcode format`,
@@ -506,5 +540,6 @@ export const invalidUpdateData: Array<TypeUserInfo> = [
     }),
     code: 400,
     message: "Bad request, invalid zipcode.",
+    knownIssue: ISSUES.USER_INFO_FORMAT,
   },
 ];
