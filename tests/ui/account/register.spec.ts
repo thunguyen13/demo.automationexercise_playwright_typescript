@@ -5,6 +5,7 @@ import { invalidRegisterData_duplicateEmail, invalidRegisterData_invalidFormatFi
 import { AccountCreatedPage } from "@pages/AccountCreatedPage";
 import { getRequiredField } from "@utils/helpers";
 import { HomePage } from "@pages/HomePage";
+import { knownIssueMeta } from "@utils/dataHelpers";
 
 const validEmail = getRequiredField(validAccInfo, "email");
 const validPassword = getRequiredField(validAccInfo, "password");
@@ -108,7 +109,9 @@ test.describe("Registration flow with existing email", () => {
 
 test.describe("Registration flow with invalid form data", () => {
     for (const testCase of invalidRegisterData_invalidFormatField) {
-        test(`Should display validation when "${testCase.name}"`, async ({ page, trackUserForCleanup }) => {
+        test(`Should display validation when "${testCase.name}"`, knownIssueMeta(testCase.knownIssue), async ({ page, trackUserForCleanup }) => {
+            test.fail(!!testCase.knownIssue, testCase.knownIssue?.reason);
+
             console.log(`[TEST] Case: ${testCase.name}`);
             
             const screen = getRequiredField(testCase, "screen");

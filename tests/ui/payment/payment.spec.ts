@@ -5,6 +5,7 @@ import { CheckoutPage } from "@pages/CheckoutPage";
 import { LogInSignUpPage } from "@pages/LogInSignUpPage";
 import { PaymentDonePage } from '@pages/PaymentDonePage';
 import { PaymentPage } from "@pages/PaymentPage";
+import { knownIssueMeta } from '@utils/dataHelpers';
 
 test.beforeEach(async ({ page, createdUser }) => {
     console.log("[BEFORE EACH HOOK] Logging in with test user for checkout tests: " + createdUser.email);
@@ -66,7 +67,9 @@ test.describe('Payment Form Validation - Missing Fields', () => {
 
 test.describe('Payment Form Validation - Invalid Format Fields', () => {
     for (const testCase of invalidPaymentDetails_invalidFormatField) {
-        test(`Should display validation error when "${testCase.name}"`, async ({ page, preparedCartProducts }) => {
+        test(`Should display validation error when "${testCase.name}"`, knownIssueMeta(testCase.knowIssue), async ({ page, preparedCartProducts }) => {
+            test.fail(!!testCase.knowIssue, testCase.knowIssue?.reason);
+
             console.log(`[TEST] Case: ${testCase.name}`);
 
             const cartPage = new CartPage(page);
@@ -85,9 +88,11 @@ test.describe('Payment Form Validation - Invalid Format Fields', () => {
     }
 });
 
-test.describe('Payment Form Validation - Invalid Card Number', () => {
+test.describe('Payment Form Validation - Invalid Card', () => {
     for (const testCase of invalidPaymentDetails_invalidFieldValue) {
-        test(`Should display validation error when "${testCase.name}"`, async ({ page, preparedCartProducts }) => {
+        test(`Should display validation error when "${testCase.name}"`, knownIssueMeta(testCase.knowIssue), async ({ page, preparedCartProducts }) => {
+            test.fail(!!testCase.knowIssue, testCase.knowIssue?.reason);
+
             console.log(`[TEST] Case: ${testCase.name}`);
 
             const cartPage = new CartPage(page);

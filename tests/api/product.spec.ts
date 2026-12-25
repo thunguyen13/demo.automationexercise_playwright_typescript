@@ -129,7 +129,7 @@ test.describe("Search Product API", () => {
   const records: SearchProductRecord[] = getDataFromJsonFile<SearchProductRecord[]>("api/searchProduct.json");
   for (const record of records) {
     test(`Should retrieve searched products by name "${record.keyword}"`, knownIssueMeta(record.knownIssue), async ({ productService }) => {
-      test.fail(!!record.knownIssue, `Know issue: ${record.knownIssue?.reason}`);
+      test.fail(!!record.knownIssue, record.knownIssue?.reason);
 
       const response = await productService.postSearchProducts({ search_product: record.keyword });
       await BaseValidator.validateStatusCode(response, successCode);

@@ -1,7 +1,7 @@
 import { getEnv } from "@config/env.config";
 import { requiredFields } from "@pages/SignUpInformationPage";
 import { UserInfo } from "@services/AuthService";
-import { buildData, generateUniqueEmailAndName } from "@utils/dataHelpers";
+import { buildData, generateUniqueEmailAndName, KnownIssue } from "@utils/dataHelpers";
 import { generateUniqueNumberString } from "@utils/helpers";
 
 type Case = {
@@ -10,9 +10,21 @@ type Case = {
   expectedFieldError: keyof UserInfo | "";
   errorMessage: string;
   data: Partial<UserInfo>;
+  knownIssue?: KnownIssue;
 };
 
 const randomString = generateUniqueNumberString(100, 999, true);
+
+export const ISSUES: Record<string, KnownIssue> = {
+  EMAIL_SINGLE_LABEL_DOMAIN: {
+    kind: "assumption",
+    reason: "Expects browser to flag single-label domain (user@domain) as invalid; not in site spec. See docs.md > UI > Register/Login"
+  },
+  REGISTER_FIELD_INVALIDATION: {
+    kind: "assumption",
+    reason: "Expects error message under the invalid field; not in site spec. See docs.md > UI > Register (Sign up information)"
+  },
+}
 
 export const validAccInfo: UserInfo = {
   email: `testUser_${randomString}@demo.abc`,
@@ -105,6 +117,7 @@ export const invalidRegisterData_invalidFormatField: Array<Case> = [
         email: "invalidEmail@demo",
       },
     }),
+    knownIssue: ISSUES.EMAIL_SINGLE_LABEL_DOMAIN
   },
   {
     name: "Password less than 6 characters",
@@ -114,6 +127,7 @@ export const invalidRegisterData_invalidFormatField: Array<Case> = [
     data: buildData(validAccInfo, {
       overrides: { ...generateUniqueEmailAndName(), password: "123" },
     }),
+    knownIssue: ISSUES.REGISTER_FIELD_INVALIDATION
   },
   {
     name: "Password more than 20 characters",
@@ -123,6 +137,7 @@ export const invalidRegisterData_invalidFormatField: Array<Case> = [
     data: buildData(validAccInfo, {
       overrides: { ...generateUniqueEmailAndName(), password: "1".repeat(21) },
     }),
+    knownIssue: ISSUES.REGISTER_FIELD_INVALIDATION
   },
   {
     name: "Invalid mobile number format",
@@ -135,6 +150,7 @@ export const invalidRegisterData_invalidFormatField: Array<Case> = [
         mobile_number: "invalidNumber",
       },
     }),
+    knownIssue: ISSUES.REGISTER_FIELD_INVALIDATION
   },
   {
     name: "Invalid zip code format",
@@ -144,6 +160,7 @@ export const invalidRegisterData_invalidFormatField: Array<Case> = [
     data: buildData(validAccInfo, {
       overrides: { ...generateUniqueEmailAndName(), zipcode: "12345!" },
     }),
+    knownIssue: ISSUES.REGISTER_FIELD_INVALIDATION
   },
 ];
 
@@ -226,7 +243,8 @@ export const invalidLoginData: Array<Case> = [
     data: {
       email: `${validAccInfo.email.split("@")[0]}@demo`,
       password: validAccInfo.password,
-    }
+    },
+    knownIssue: ISSUES.EMAIL_SINGLE_LABEL_DOMAIN
   },
   {
     name: "Blank email",

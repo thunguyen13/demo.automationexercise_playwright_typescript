@@ -1,20 +1,31 @@
 import { BRANDS, CATEGORIES, MainCategory, SubCategory } from "@components/ListProduct"
+import { KnownIssue } from "@utils/dataHelpers"
 
 type SearchCase = {
     keyword: string,
     hasResult: boolean,
     name: string,
+    knownIssue?: KnownIssue
 }
 type FilterCategoryCase = {
     mainCategory: MainCategory,
     subCategory: SubCategory,
     hasResult: boolean,
     name: string,
+    knownIssue?: KnownIssue
 }
 type FilterBrandCase = {
     brand: string,
     hasResult: boolean,
     name: string,
+    knownIssue?: KnownIssue
+}
+
+export const ISSUES: Record<string, KnownIssue> = {
+    SEARCH_RESULT: {
+        kind: "assumption",
+        reason: "Expects every listed product name to contain the keyword, but observed some results match only by category, which the list does not display; not in site spec. See docs.md > UI > Products"
+    }
 }
 
 export const search: SearchCase[] = [
@@ -22,7 +33,8 @@ export const search: SearchCase[] = [
     { keyword: " ", hasResult: true, name: "Only space" },
     { keyword: "a", hasResult: true, name: "Single character" },
     { keyword: "- pink", hasResult: true, name: "Special character" },
-    { keyword: "TOP", hasResult: true, name: "Uppercase" },
+    { keyword: "GREEN", hasResult: true, name: "Uppercase" },
+    { keyword: "TOP", hasResult: true, name: "Uppercase - Match Category name", knownIssue: ISSUES.SEARCH_RESULT },
     { keyword: "en top", hasResult: true, name: "Partial match" },
     { keyword: "!Top", hasResult: false, name: "Special character - Non-existing name" },
     { keyword: "  top", hasResult: false, name: "Multiple spaces - Non-existing name" },
@@ -39,12 +51,6 @@ export const filterCategory: FilterCategoryCase[] = [
             }
         })
     }),
-    {
-        mainCategory: "Women",
-        subCategory: "Non-existing subcategory" as SubCategory,
-        hasResult: false,
-        name: "Non-existing subcategory",
-    }
 ]
 
 export const filterBrand: FilterBrandCase[] = [
@@ -55,11 +61,6 @@ export const filterBrand: FilterBrandCase[] = [
             name: brand,
         }
     }),
-    {
-        brand: "Non-existing brand",
-        hasResult: false,
-        name: "Non-existing brand",
-    }
 ]
 
 export const productData = [

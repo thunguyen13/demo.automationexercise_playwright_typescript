@@ -12,11 +12,15 @@
         "hasResult": false
     },
     {
+        "keyword": "BLUE",
+        "hasResult": true
+    },
+    {
         "keyword": "TOP",
         "hasResult": true,
         "knownIssue": {
-            "kind": "defect",
-            "reason": "Expects all results whose names contain 'top' in a case-insensitive manner, but some results have names that do not contain 'top'"
+            "kind": "assumption",
+            "reason": "Expects every listed product name to contain the keyword, observed some results match only by category (exposed in the response, not in the name); not in site spec. See docs.md > API > Product > Search products 1b"
         }
     },
     {

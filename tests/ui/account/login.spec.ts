@@ -3,6 +3,7 @@ import { test } from "@fixtures/ui/common";
 import { invalidLoginData, validAccInfo } from "@data/ui/account";
 import { getRequiredField } from "@utils/helpers";
 import { HomePage } from "@pages/HomePage";
+import { knownIssueMeta } from "@utils/dataHelpers";
 
 const validEmail = getRequiredField(validAccInfo, "email");
 const validPassword = getRequiredField(validAccInfo, "password");
@@ -29,7 +30,9 @@ test.describe("Success Login with valid credentials", () => {
 
 test.describe("Login unsuccessfully with invalid credentials", () => {
     for (const testCase of invalidLoginData) {
-        test(`Should unsuccessfully login when "${testCase.name}"`, async ({ page }) => {
+        test(`Should unsuccessfully login when "${testCase.name}"`, knownIssueMeta(testCase.knownIssue), async ({ page }) => {
+            test.fail(!!testCase.knownIssue, testCase.knownIssue?.reason);
+
             console.log(`[TEST] Case: ${testCase.name}`);
             const data = getRequiredField(testCase, "data");
             const expectedFieldError = testCase.expectedFieldError;

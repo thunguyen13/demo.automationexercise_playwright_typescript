@@ -1,7 +1,9 @@
+import { BaseAssertion } from '@core/assertion/BaseAssertion';
 import { filterBrand, filterCategory } from '../../../src/data/ui/product';
-import { test } from "@fixtures/ui/common";
+import { expect, test } from "@fixtures/ui/common";
 import { ProductDetailsPage } from "@pages/ProductDetailsPage";
 import { ProductPage } from "@pages/ProductPage";
+import { knownIssueMeta } from '@utils/dataHelpers';
 import { getRandomIndexList } from '@utils/helpers';
 
 
@@ -60,4 +62,30 @@ test.describe("Filter Products By Brand", () => {
         });
     }
 });
+
+test.describe("Filter Input Guard", {tag: ["@framework"]}, () => {
+    test("Should throw immediately for a non-existing subcategory", async ({ page }) => {
+        const productPage = new ProductPage(page);
+        const listProduct = productPage.listProduct;
+        const errorMessage = "Expected to throw an error for a non-existing subcategory";
+
+        await productPage.navigateTo();
+        await BaseAssertion.expectWithLog(
+            async () => expect(listProduct.filterByCategory("Women", "NonExistingSubCategory"), errorMessage).rejects.toThrowError(/Invalid subcategory/i),
+            errorMessage
+        );
+    });
+
+    test("Should throw immediately for a non-existing brand", async ({ page }) => {
+        const productPage = new ProductPage(page);
+        const listProduct = productPage.listProduct;
+        const errorMessage = "Expected to throw an error for a non-existing brand";
+
+        await productPage.navigateTo();
+        await BaseAssertion.expectWithLog(
+            async () => expect(listProduct.filterByBrand("NonExistingBrand"), errorMessage).rejects.toThrowError(/Invalid brand/i),
+            errorMessage
+        );
+    });
+})
 
