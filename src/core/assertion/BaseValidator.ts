@@ -50,15 +50,15 @@ export class BaseValidator extends BaseAssertion{
     static async validateRequiredFields(response: ApiResponse, requiredFields: string[], options: AssertionOptions = {}) {
         const expectFn = this.getExpect(options.soft);
         const body = response.body;
-        requiredFields.forEach(async (field) => {
+        for (const field of requiredFields) {
             const msg = `Expected field '${field}' to be present in the response body.`;
             // expectFn(body, msg).toHaveProperty(field);
-            // console.log(`==> Required field '${field}' is present in the response body.`);    
+            // console.log(`==> Required field '${field}' is present in the response body.`);  
             await this.expectWithLog(
                 () => expectFn(body, msg).toHaveProperty(field),
                 msg
             )
-        });
+        }
     }
 
     /**
