@@ -1,7 +1,8 @@
 import { ListProduct } from "@components/ListProduct";
 import { DEFAULT_URL } from "@config/env.config";
 import { BasePage } from "@core/ui/BasePage";
-import { BaseVerification, VerificationOptions } from "@core/ui/BaseVerification";
+import { BaseVerification} from "@core/assertion/BaseVerification";
+import { AssertionOptions } from "@core/assertion/BaseAssertion";
 import { Page } from "@playwright/test";
 import { step } from "@utils/logger";
 
@@ -27,7 +28,7 @@ export class HomePage extends BasePage {
 
     /* ** VERIFICATION METHODS ** */
     @step("Verifying current page is Home Page")
-    async verifyCurrentPage(options: VerificationOptions = {}) {
+    async verifyCurrentPage(options: AssertionOptions = {}) {
         const expectedUrl = `${DEFAULT_URL.BASE_URL}/`;
         await BaseVerification.verifyCurrentUrl(this.page, expectedUrl, options);
         await BaseVerification.verifyPageTitle(this.page, this.PAGE_TITLE, options);

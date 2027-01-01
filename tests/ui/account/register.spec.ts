@@ -5,6 +5,7 @@ import { invalidRegisterData_duplicateEmail, invalidRegisterData_invalidFormatFi
 import { AccountCreatedPage } from "@pages/AccountCreatedPage";
 import { getRequiredField } from "@utils/helpers";
 import { HomePage } from "@pages/HomePage";
+import { knownIssueMeta } from "@utils/dataHelpers";
 
 const validEmail = getRequiredField(validAccInfo, "email");
 const validPassword = getRequiredField(validAccInfo, "password");
@@ -24,8 +25,8 @@ test.describe("Registration flow with valid data", () => {
         await logInSignUpPage.navigateTo("signup");
         await logInSignUpPage.signup(validName, validEmail);
         await signUpInformationPage.fillInformationForm(validAccInfo);
-        await signUpInformationPage.submitInformationForm();
         trackUserForCleanup({ email: validEmail, password: validPassword });
+        await signUpInformationPage.submitInformationForm();
         await accountCreatedPage.verifyCurrentPage();
         await accountCreatedPage.verifyPageContent();
         await accountCreatedPage.clickContinue();
@@ -78,8 +79,8 @@ test.describe("Registration flow with empty required fields", () => {
                 await logInSignUpPage.verifyCurrentPage();
             } else if (screen === 2) {
                 await signUpInformationPage.fillInformationForm(signupData);
-                await signUpInformationPage.submitInformationForm();
                 trackUserForCleanup({email: email, password: password});
+                await signUpInformationPage.submitInformationForm();
                 await signUpInformationPage.verifyFormFieldIsInvalid(expectedFieldError);
                 await signUpInformationPage.verifyCurrentPage();
                 trackUserForCleanup({email: null, password: null});
@@ -108,7 +109,9 @@ test.describe("Registration flow with existing email", () => {
 
 test.describe("Registration flow with invalid form data", () => {
     for (const testCase of invalidRegisterData_invalidFormatField) {
-        test(`Should display validation when "${testCase.name}"`, async ({ page, trackUserForCleanup }) => {
+        test(`Should display validation when "${testCase.name}"`, knownIssueMeta(testCase.knownIssue), async ({ page, trackUserForCleanup }) => {
+            test.fail(!!testCase.knownIssue, testCase.knownIssue?.reason);
+
             console.log(`[TEST] Case: ${testCase.name}`);
             
             const screen = getRequiredField(testCase, "screen");
@@ -133,8 +136,8 @@ test.describe("Registration flow with invalid form data", () => {
                 await logInSignUpPage.verifyCurrentPage();
             } else if (screen === 2) {
                 await signUpInformationPage.fillInformationForm(signupData);
-                await signUpInformationPage.submitInformationForm();
                 trackUserForCleanup({email: email, password: password});
+                await signUpInformationPage.submitInformationForm();
                 await signUpInformationPage.verifyErrorMessage(expectedFieldError, errorMessage);
                 await signUpInformationPage.verifyCurrentPage();
                 trackUserForCleanup({email: null, password: null});

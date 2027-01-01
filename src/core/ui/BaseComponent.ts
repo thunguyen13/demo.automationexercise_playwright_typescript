@@ -1,5 +1,3 @@
-import { Footer } from "@components/Footer";
-import { Header } from "@components/Header";
 import { Page } from "@playwright/test";
 import { step } from "@utils/logger";
 

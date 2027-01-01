@@ -1,4 +1,4 @@
-import { BaseValidator } from "@core/api/BaseValidator";
+import { BaseValidator } from "@core/assertion/BaseValidator";
 import { test } from "@fixtures/api/account";
 import { UserIdentity, UserInfo } from "@services/AuthService";
 import { validAccInfo, badRequestData, notFoundData } from "@data/api/account";
@@ -25,9 +25,9 @@ test.describe("Success Delete API", () => {
     };
     console.log(`TESTING DELETE ACCOUNT with valid credentials: email: ${userIdentity.email} and password: ${userIdentity.password}`);
     const response = await authService.deleteAccount(userIdentity);
-    BaseValidator.validateStatusCode(response, successCode);
-    BaseValidator.validateFieldValue(response, "responseCode", successCode);
-    BaseValidator.validateFieldValue(response, "message", successMsg);
+    await BaseValidator.validateStatusCode(response, successCode);
+    await BaseValidator.validateFieldValue(response, "responseCode", successCode);
+    await BaseValidator.validateFieldValue(response, "message", successMsg);
   });
 });
 
@@ -45,9 +45,9 @@ test.describe("Failed Delete API", () => {
       console.log(`TESTING DELETE ACCOUNT with payload: ${JSON.stringify(payloadData.form)}`);
       const response = await apiClient.delete(endpoint, payloadData);
       const badRequestMsg = data.message?.replace("{method}", "DELETE") || defaultBadRequestMsg;
-      BaseValidator.validateStatusCode(response, successCode);
-      BaseValidator.validateFieldValue(response, "responseCode", badRequestCode);
-      BaseValidator.validateErrorResponse(response, badRequestMsg);
+      await BaseValidator.validateStatusCode(response, successCode);
+      await BaseValidator.validateFieldValue(response, "responseCode", badRequestCode);
+      await BaseValidator.validateErrorResponse(response, badRequestMsg);
     });
   }
   for (const data of notFoundData) {
@@ -57,9 +57,9 @@ test.describe("Failed Delete API", () => {
       };
       console.log(`TESTING DELETE ACCOUNT with payload: ${JSON.stringify(payloadData.form)}`);
       const response = await apiClient.delete(endpoint, payloadData);
-      BaseValidator.validateStatusCode(response, successCode);
-      BaseValidator.validateFieldValue(response, "responseCode", notFoundCode);
-      BaseValidator.validateErrorResponse(response, notFoundMsg);
+      await BaseValidator.validateStatusCode(response, successCode);
+      await BaseValidator.validateFieldValue(response, "responseCode", notFoundCode);
+      await BaseValidator.validateErrorResponse(response, notFoundMsg);
     });
   }
 });
@@ -79,19 +79,19 @@ test.describe("Verify API delete retrieves error message for unsupported HTTP me
   test("Should retrieve error message for unsupported HTTP method: GET", async ({ apiClient }) => {
     console.log(`TESTING DELETE ACCOUNT ACCOUNT with unsupported HTTP method: GET and payload: ${JSON.stringify(payloadData.form)}`);
     const response = await apiClient.get(endpoint, payloadData);
-    BaseValidator.validateStatusCode(response, unsupportedMethodCode);
-    BaseValidator.validateFieldValue(response, "detail", unsupportedMethodMsg.replace("{method}", "GET"));
+    await BaseValidator.validateStatusCode(response, unsupportedMethodCode);
+    await BaseValidator.validateFieldValue(response, "detail", unsupportedMethodMsg.replace("{method}", "GET"));
   });
   test("Should retrieve error message for unsupported HTTP method: PUT", async ({ apiClient }) => {
     console.log(`TESTING DELETE ACCOUNT ACCOUNT with unsupported HTTP method: PUT and payload: ${JSON.stringify(payloadData.form)}`);
     const response = await apiClient.put(endpoint, payloadData);
-    BaseValidator.validateStatusCode(response, unsupportedMethodCode);
-    BaseValidator.validateFieldValue(response, "detail", unsupportedMethodMsg.replace("{method}", "PUT"));});
+    await BaseValidator.validateStatusCode(response, unsupportedMethodCode);
+    await BaseValidator.validateFieldValue(response, "detail", unsupportedMethodMsg.replace("{method}", "PUT"));});
   test("Should retrieve error message for unsupported HTTP method: POST", async ({ apiClient }) => {
     console.log(`TESTING DELETE ACCOUNT ACCOUNT with unsupported HTTP method: POST and payload: ${JSON.stringify(payloadData.form)}`);
     const response = await apiClient.post(endpoint, payloadData);
-    BaseValidator.validateStatusCode(response, unsupportedMethodCode);
-    BaseValidator.validateFieldValue(response, "detail", unsupportedMethodMsg.replace("{method}", "POST")
+    await BaseValidator.validateStatusCode(response, unsupportedMethodCode);
+    await BaseValidator.validateFieldValue(response, "detail", unsupportedMethodMsg.replace("{method}", "POST")
     );
   });
 });

@@ -1,12 +1,24 @@
 import { PaymentDetails } from "@pages/PaymentPage";
-import { buildData } from "@utils/dataHelpers";
+import { buildData, KnownIssue } from "@utils/dataHelpers";
 
 type Case = {
   name: string;
   expectedFieldError: keyof PaymentDetails | "";
   errorMessage: string;
   data: Partial<PaymentDetails>;
+  knowIssue?: KnownIssue;
 };
+
+export const ISSUES: Record<string, KnownIssue> = {
+  PAYMENT_FE_FORMAT: {
+    kind: "assumption",
+    reason: "Expects browser validation to flag the field invalid; not in site spec. See docs.md > UI > Payment details"
+  },
+  PAYMENT_BE_VALIDATION: {
+    kind: "assumption",
+    reason: "Expects backend to reject and show an error message; not in site spec. See docs.md > UI > Payment details"
+  },
+}
 
 export const validPaymentDetails: PaymentDetails = {
   nameOnCard: `Test User`,
@@ -42,7 +54,8 @@ export const invalidPaymentDetails_invalidFormatField: Array<Case> = [
       overrides: { 
         cardNumber: "1234abcd5678efgh", // Invalid card number format
       }
-    })
+    }),
+    knowIssue: ISSUES.PAYMENT_FE_FORMAT
   },
   {
     name: "Invalid CVC format - contains letters",
@@ -52,7 +65,8 @@ export const invalidPaymentDetails_invalidFormatField: Array<Case> = [
       overrides: { 
         cvc: "12a", // Invalid CVC format (contains letters)
       }
-    })
+    }),
+    knowIssue: ISSUES.PAYMENT_FE_FORMAT
   },
   {
     name: "Invalid CVC format - too long",
@@ -62,7 +76,8 @@ export const invalidPaymentDetails_invalidFormatField: Array<Case> = [
       overrides: { 
         cvc: "12345", // Invalid CVC format (too long)
       }
-    })
+    }),
+    knowIssue: ISSUES.PAYMENT_FE_FORMAT
   },
   {
     name: "Invalid CVC format - too short",
@@ -72,7 +87,8 @@ export const invalidPaymentDetails_invalidFormatField: Array<Case> = [
       overrides: { 
         cvc: "12", // Invalid CVC format (too short)
       }
-    })
+    }),
+    knowIssue: ISSUES.PAYMENT_FE_FORMAT
   },
   {
     name: "Invalid expiry month format - out of range (00)",
@@ -82,7 +98,8 @@ export const invalidPaymentDetails_invalidFormatField: Array<Case> = [
       overrides: { 
         expiryMonth: "00", // Invalid month (should be 01-12)
       }
-    })
+    }),
+    knowIssue: ISSUES.PAYMENT_FE_FORMAT
   },
   {
     name: "Invalid expiry month format - out of range (13)",
@@ -92,7 +109,8 @@ export const invalidPaymentDetails_invalidFormatField: Array<Case> = [
       overrides: { 
         expiryMonth: "13", // Invalid month (should be 01-12)
       }
-    })
+    }),
+    knowIssue: ISSUES.PAYMENT_FE_FORMAT
   },
   {
     name: "Invalid expiry month format - single digit (1)",
@@ -102,7 +120,8 @@ export const invalidPaymentDetails_invalidFormatField: Array<Case> = [
       overrides: { 
         expiryMonth: "1", // Invalid month format (should be 2 digits)
       }
-    })
+    }),
+    knowIssue: ISSUES.PAYMENT_FE_FORMAT
   },
   {
     name: "Invalid expiry year format - contains letters",
@@ -112,7 +131,8 @@ export const invalidPaymentDetails_invalidFormatField: Array<Case> = [
       overrides: { 
         expiryYear: "20a0", // Invalid year format (contains letters)
       }
-    })
+    }),
+    knowIssue: ISSUES.PAYMENT_FE_FORMAT
   },
   {
     name: "Invalid expiry year format - too short",
@@ -122,7 +142,8 @@ export const invalidPaymentDetails_invalidFormatField: Array<Case> = [
       overrides: { 
         expiryYear: "20", // Invalid year format (too short)
       }
-    })
+    }),
+    knowIssue: ISSUES.PAYMENT_FE_FORMAT
   },
   {
     name: "Invalid expiry year format - too long",
@@ -132,7 +153,8 @@ export const invalidPaymentDetails_invalidFormatField: Array<Case> = [
       overrides: { 
         expiryYear: "20200", // Invalid year format (too long)
       }
-    })
+    }),
+    knowIssue: ISSUES.PAYMENT_FE_FORMAT
   }
 ];
 
@@ -145,7 +167,8 @@ export const invalidPaymentDetails_invalidFieldValue: Array<Case> = [
       overrides: { 
         cardNumber: "1234567890123456", // Invalid card number (fails Luhn check)
       }
-    })
+    }),
+    knowIssue: ISSUES.PAYMENT_BE_VALIDATION
   },
   {
     name: "Invalid expiry date - past date",
@@ -156,7 +179,8 @@ export const invalidPaymentDetails_invalidFieldValue: Array<Case> = [
         expiryMonth: "01",
         expiryYear: new Date().getFullYear() - 1 + "", // Last year (past date)
       }
-    })
+    }),
+    knowIssue: ISSUES.PAYMENT_BE_VALIDATION
   },
   {
     name: "Invalid card",
@@ -167,7 +191,8 @@ export const invalidPaymentDetails_invalidFieldValue: Array<Case> = [
         cardNumber: "4000000000000002", // Simulated declined card number
         cvc: "111", // invalid CVC
       }
-    })
+    }),
+    knowIssue: ISSUES.PAYMENT_BE_VALIDATION
   }
 ];
 

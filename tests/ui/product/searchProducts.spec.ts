@@ -1,11 +1,14 @@
 import { search } from './../../../src/data/ui/product';
 import { test } from "@fixtures/ui/common";
 import { ProductPage } from "@pages/ProductPage";
+import { knownIssueMeta } from '@utils/dataHelpers';
 
 
 test.describe("Search Products", () => {
     for (const testCase of search) {
-        test(testCase.name, async ({ page }) => {
+        test(testCase.name, knownIssueMeta(testCase.knownIssue), async ({ page }) => {
+            test.fail(!!testCase.knownIssue, testCase.knownIssue?.reason);
+
             const productPage = new ProductPage(page);
             const listProduct = productPage.listProduct;
             const header = testCase.keyword.trim() ? listProduct.HEADER.SEARCHED : listProduct.HEADER.ALL;

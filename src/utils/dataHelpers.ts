@@ -42,3 +42,20 @@ export function buildData<T extends object>(
   }
   return user;
 }
+
+
+export type KnownIssue = {
+  kind: "defect" | "assumption";
+  reason: string;
+}
+
+export function knownIssueMeta(issue?: KnownIssue) {
+  if (!issue) return {};
+  return {
+    tag: ["@known-issue", `@${issue.kind}`],
+    annotation: {
+      type: issue.kind,
+      description: issue.reason,
+    }
+  }
+}

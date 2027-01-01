@@ -1,7 +1,8 @@
 import { BasePage } from "@core/ui/BasePage";
-import { BaseVerification, VerificationOptions } from "@core/ui/BaseVerification";
+import { BaseVerification} from "@core/assertion/BaseVerification";
+import { AssertionOptions } from "@core/assertion/BaseAssertion";
 import { Download } from "@core/ui/Download";
-import { Locator, Page } from "@playwright/test";
+import { Page } from "@playwright/test";
 import { step } from "@utils/logger";
 
 export class PaymentDonePage extends BasePage {
@@ -37,7 +38,7 @@ export class PaymentDonePage extends BasePage {
 
     /* ** VERIFICATION METHODS ** */
     @step("Verify current page is Payment page")
-    async verifyCurrentPage(amountTotal: number, options: VerificationOptions = {}) {
+    async verifyCurrentPage(amountTotal: number, options: AssertionOptions = {}) {
         const expectedUrl = new RegExp(`${this.PAGE_URL}/${amountTotal}$`);
         await BaseVerification.verifyCurrentUrl(this.page, expectedUrl, options);
         await BaseVerification.verifyPageTitle(this.page, this.PAGE_TITLE, options);

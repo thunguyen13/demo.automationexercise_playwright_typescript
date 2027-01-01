@@ -4,7 +4,7 @@ import { test as base } from "@playwright/test";
 import { DEFAULT_URL } from "@config/env.config";
 import { buildData, generateUniqueEmailAndName } from "@utils/dataHelpers";
 import { validAccInfo } from "@data/api/account";
-import { BaseValidator } from "@core/api/BaseValidator";
+import { BaseValidator } from "@core/assertion/BaseValidator";
 import { logToFile } from "@utils/logger";
 import path from "path";
 
@@ -91,7 +91,7 @@ export const test = base.extend<Fixtures>({
     await use(async (userInfo: UserInfo) => {
       console.log(`[CREATING] Creating test user account: ${userInfo.email}`);
       const res = await authService.createAccount(userInfo);
-      BaseValidator.validateFieldValue(res, "responseCode", 201);
+      await BaseValidator.validateFieldValue(res, "responseCode", 201);
       await logToFile(testInfo.workerIndex, `[${testFilePath}] [SETUP] [CREATE] | ${userInfo.email} - ${userInfo.password} | Response code: ${res.body.responseCode}`, logFilePath);
       console.log(`[CREATED] Test user has been created with email: ${userInfo.email} and password: ${userInfo.password}. Response code: ${res.body.responseCode}`);
       console.log(`============================================================\n`);

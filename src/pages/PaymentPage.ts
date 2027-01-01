@@ -1,5 +1,6 @@
 import { BasePage } from "@core/ui/BasePage";
-import { BaseVerification, VerificationOptions } from "@core/ui/BaseVerification";
+import { BaseVerification} from "@core/assertion/BaseVerification";
+import { AssertionOptions } from "@core/assertion/BaseAssertion";
 import { Locator, Page } from "@playwright/test";
 import { step } from "@utils/logger";
 
@@ -54,7 +55,7 @@ export class PaymentPage extends BasePage {
 
     /* ** VERIFICATION METHODS ** */
     @step("Verify current page is Payment page")
-    async verifyCurrentPage(options: VerificationOptions = {}) {
+    async verifyCurrentPage(options: AssertionOptions = {}) {
         const expectedUrl = new RegExp(`${this.PAGE_URL}$`);
         await BaseVerification.verifyCurrentUrl(this.page, expectedUrl, options);
         await BaseVerification.verifyPageTitle(this.page, this.PAGE_TITLE, options);
@@ -64,7 +65,7 @@ export class PaymentPage extends BasePage {
     }
 
     @step("Verify success message is displayed")
-    async verifySucessMessageDisplayed(options: VerificationOptions = {}) {
+    async verifySucessMessageDisplayed(options: AssertionOptions = {}) {
         const expectFn = BaseVerification.getExpect(options.soft);
         const timeout = options.timeout || 10000;
         const result = await this.successMessage.evaluate(
@@ -127,12 +128,12 @@ export class PaymentPage extends BasePage {
 
 
     @step("Verify error message is displayed: {0}")
-    async verifyErrorMessageDisplayed(expectedErrorMessage: string, options: VerificationOptions = {}) {
+    async verifyErrorMessageDisplayed(expectedErrorMessage: string, options: AssertionOptions = {}) {
         await BaseVerification.verifyText(this.errorMessage, expectedErrorMessage, options);
     }
 
     @step("Verify form field '{0}' is invalid")
-    async verifyFormFieldIsInvalid(fieldName: string, options: VerificationOptions = {}) {
+    async verifyFormFieldIsInvalid(fieldName: string, options: AssertionOptions = {}) {
         const fieldLocator = this.formFields[fieldName as keyof PaymentDetails];
         if (!fieldLocator) {
             throw new Error(`Field "${fieldName}" does not exist in the payment form.`);

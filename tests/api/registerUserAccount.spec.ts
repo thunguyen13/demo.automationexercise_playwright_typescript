@@ -1,8 +1,9 @@
-import { BaseValidator } from "@core/api/BaseValidator";
+import { BaseValidator } from "@core/assertion/BaseValidator";
 import { CleanUpUser, test } from "@fixtures/api/account";
 import { getValueFieldByPath } from "@utils/helpers";
 import { duplicateEmailRegisterData, invalidRegisterData, missingFieldRegisterData, validRegisterData } from "@data/api/account";
 import { ApiResponse } from "@core/api/ApiClient";
+import { knownIssueMeta } from "@utils/dataHelpers";
 
 
 const successCode = 200;
@@ -23,51 +24,61 @@ test.describe('Register Success', () => {
                 email: data.payloadData.email!,
                 password: data.payloadData.password!,
             });
-            BaseValidator.validateStatusCode(response, successCode);
-            BaseValidator.validateFieldValue(response, "responseCode", successCreatedCode);
-            BaseValidator.validateFieldValue(response, "message", successMsg);
+            await BaseValidator.validateStatusCode(response, successCode);
+            await BaseValidator.validateFieldValue(response, "responseCode", successCreatedCode);
+            await BaseValidator.validateFieldValue(response, "message", successMsg);
         });
     };
 });
 
 test.describe('Register Failure - Bad Request: Missing/Invalid Field', () => {
     for (const data of missingFieldRegisterData) {
-        test(`Should fail to register with: ${data.case}`, async ({ authService, trackUserForCleanup }) => {
-            const errorMsg = data.message || "Bad request, missing required fields in POST request.";
-            console.log(`TESTING REGISTRATION ACCOUNT with payload data: ${JSON.stringify(data.payloadData)}`);
-            const response = await authService.createAccount(data.payloadData);
-            // Check if account was created and register for cleanup
-            trackUserForCleanUpIfCreated(
-                response, 
-                {
-                    email: data.payloadData.email!,
-                    password: data.payloadData.password!,
-                }, 
-                trackUserForCleanup
-            );
-            BaseValidator.validateStatusCode(response, successCode);
-            BaseValidator.validateFieldValue(response, "responseCode", badRequestCode);
-            BaseValidator.validateErrorResponse(response, errorMsg);
-        });
+        test(`Should fail to register with: ${data.case}`,
+            knownIssueMeta(data.knownIssue),
+            async ({ authService, trackUserForCleanup }) => {
+                test.fail(!!data.knownIssue, data.knownIssue?.reason);
+
+                const errorMsg = data.message || "Bad request, missing required fields in POST request.";
+                console.log(`TESTING REGISTRATION ACCOUNT with payload data: ${JSON.stringify(data.payloadData)}`);
+                const response = await authService.createAccount(data.payloadData);
+                // Check if account was created and register for cleanup
+                trackUserForCleanUpIfCreated(
+                    response, 
+                    {
+                        email: data.payloadData.email!,
+                        password: data.payloadData.password!,
+                    }, 
+                    trackUserForCleanup
+                );
+                await BaseValidator.validateStatusCode(response, successCode);
+                await BaseValidator.validateFieldValue(response, "responseCode", badRequestCode);
+                await BaseValidator.validateErrorResponse(response, errorMsg);
+            }
+        );
     };
     for (const data of invalidRegisterData) {
-        test(`Should fail to register with: ${data.case}`, async ({ authService, trackUserForCleanup }) => {
-            const errorMsg = data.message || "Bad request, invalid field format.";
-            console.log(`TESTING REGISTRATION ACCOUNT with payload data: ${JSON.stringify(data.payloadData)}`);
-            const response = await authService.createAccount(data.payloadData);
-            // Check if account was created and register for cleanup
-            trackUserForCleanUpIfCreated(
-                response, 
-                {
-                    email: data.payloadData.email!,
-                    password: data.payloadData.password!,
-                }, 
-                trackUserForCleanup
-            );
-            BaseValidator.validateStatusCode(response, successCode);
-            BaseValidator.validateFieldValue(response, "responseCode", badRequestCode);
-            BaseValidator.validateErrorResponse(response, errorMsg); 
-        });
+        test(`Should fail to register with: ${data.case}`,
+            knownIssueMeta(data.knownIssue),
+            async ({ authService, trackUserForCleanup }) => {
+                test.fail(!!data.knownIssue, data.knownIssue?.reason);
+
+                const errorMsg = data.message || "Bad request, invalid field format.";
+                console.log(`TESTING REGISTRATION ACCOUNT with payload data: ${JSON.stringify(data.payloadData)}`);
+                const response = await authService.createAccount(data.payloadData);
+                // Check if account was created and register for cleanup
+                trackUserForCleanUpIfCreated(
+                    response, 
+                    {
+                        email: data.payloadData.email!,
+                        password: data.payloadData.password!,
+                    }, 
+                    trackUserForCleanup
+                );
+                await BaseValidator.validateStatusCode(response, successCode);
+                await BaseValidator.validateFieldValue(response, "responseCode", badRequestCode);
+                await BaseValidator.validateErrorResponse(response, errorMsg); 
+            }
+        );
     };
 });
 
@@ -80,7 +91,7 @@ test.describe('Register Failure - Bad Request: Duplicate Email', () => {
             email: payloadData.email!,
             password: payloadData.password!,
         });
-        BaseValidator.validateFieldValue(response, "responseCode", successCreatedCode);
+        await BaseValidator.validateFieldValue(response, "responseCode", successCreatedCode);
         console.log(`[SETUP] Created test user with email: ${payloadData.email} for duplicate email registration test.`);
         console.log(`============================================================\n`);
     });
@@ -88,9 +99,9 @@ test.describe('Register Failure - Bad Request: Duplicate Email', () => {
         const errorMsg = duplicateEmailRegisterData.message || "Bad request, email already exists.";
         console.log(`TESTING REGISTRATION ACCOUNT with duplicate email payload data: ${JSON.stringify(payloadData)}`);
         const response = await authService.createAccount(payloadData);
-        BaseValidator.validateStatusCode(response, successCode);
-        BaseValidator.validateFieldValue(response, "responseCode", badRequestCode);
-        BaseValidator.validateErrorResponse(response, errorMsg);
+        await BaseValidator.validateStatusCode(response, successCode);
+        await BaseValidator.validateFieldValue(response, "responseCode", badRequestCode);
+        await BaseValidator.validateErrorResponse(response, errorMsg);
     });
 });
 
@@ -110,8 +121,8 @@ test.describe('Register Unsupported HTTP Method', () => {
             userAccount, 
             trackUserForCleanup
         );
-        BaseValidator.validateStatusCode(response, unsupportedMethodCode);
-        BaseValidator.validateFieldValue(response, "detail", unsupportedMethodMsg.replace("{method}", "GET"));
+        await BaseValidator.validateStatusCode(response, unsupportedMethodCode);
+        await BaseValidator.validateFieldValue(response, "detail", unsupportedMethodMsg.replace("{method}", "GET"));
     });
     test(`Should fail to register with unsupported HTTP method: PUT`, async ({ apiClient, trackUserForCleanup }) => {
         console.log(`TESTING REGISTRATION ACCOUNT with unsupported HTTP method: GET and payload data: ${JSON.stringify(payloadData.form)}`);
@@ -121,8 +132,8 @@ test.describe('Register Unsupported HTTP Method', () => {
             userAccount, 
             trackUserForCleanup
         );
-        BaseValidator.validateStatusCode(response, unsupportedMethodCode);
-        BaseValidator.validateFieldValue(response, "detail", unsupportedMethodMsg.replace("{method}", "PUT"));
+        await BaseValidator.validateStatusCode(response, unsupportedMethodCode);
+        await BaseValidator.validateFieldValue(response, "detail", unsupportedMethodMsg.replace("{method}", "PUT"));
     });
     test(`Should fail to register with unsupported HTTP method: DELETE`, async ({ apiClient, trackUserForCleanup }) => {
         console.log(`TESTING REGISTRATION ACCOUNT with unsupported HTTP method: GET and payload data: ${JSON.stringify(payloadData.form)}`);
@@ -132,8 +143,8 @@ test.describe('Register Unsupported HTTP Method', () => {
             userAccount, 
             trackUserForCleanup
         );
-        BaseValidator.validateStatusCode(response, unsupportedMethodCode);
-        BaseValidator.validateFieldValue(response, "detail", unsupportedMethodMsg.replace("{method}", "DELETE"));
+        await BaseValidator.validateStatusCode(response, unsupportedMethodCode);
+        await BaseValidator.validateFieldValue(response, "detail", unsupportedMethodMsg.replace("{method}", "DELETE"));
     })
 });
 
@@ -142,7 +153,7 @@ function trackUserForCleanUpIfCreated(response: ApiResponse, account: { email: s
         throw new Error("[UNEXPECTED] Response body is null. Cannot determine if account was created. Email: " + account.email);
     }
     const responseCode = getValueFieldByPath(response.body, "responseCode");
-    if (responseCode !== successCreatedCode) {
+    if (responseCode == badRequestCode || responseCode == unsupportedMethodCode) {
         console.log(`[EXPECTED] Registration failed as expected. No account to clean up for email: ${account.email}.`);
         return;
     }

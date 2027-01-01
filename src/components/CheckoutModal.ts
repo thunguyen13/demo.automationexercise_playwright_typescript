@@ -1,5 +1,6 @@
 import { BaseComponent } from "@core/ui/BaseComponent";
-import { BaseVerification, VerificationOptions } from "@core/ui/BaseVerification";
+import { BaseVerification } from "@core/assertion/BaseVerification";
+import { AssertionOptions } from "@core/assertion/BaseAssertion";
 import { Page } from "@playwright/test";
 import { step } from "@utils/logger";
 
@@ -36,7 +37,7 @@ export class CheckoutModal extends BaseComponent {
 
     /* ** VERIFICATION METHODS ** */
     @step("Verifying the checkout modal header text")
-    async verifycheckoutModalIsVisible(options: VerificationOptions = {}) {
+    async verifycheckoutModalIsVisible(options: AssertionOptions = {}) {
         await BaseVerification.verifyElementIsVisible(this.checkoutModal, options);
         await BaseVerification.verifyText(this.checkoutModalContent.headerText, this.HEADER_TEXT, options);
         await BaseVerification.verifyText(this.checkoutModalContent.bodyText, this.BODY_TEXT, options);
@@ -45,7 +46,7 @@ export class CheckoutModal extends BaseComponent {
     }
 
     @step("Verifying the checkout modal is not visible")
-    async verifycheckoutModalIsHidden(options: VerificationOptions = {}) {
+    async verifycheckoutModalIsHidden(options: AssertionOptions = {}) {
         await BaseVerification.verifyElementIsHidden(this.checkoutModal, options);
     }
 }

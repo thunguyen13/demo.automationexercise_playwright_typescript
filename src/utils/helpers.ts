@@ -137,11 +137,11 @@ export type ParsedPrice = {
 }
 
 export function parsePrice(priceText: string): ParsedPrice {
-    const match = priceText.match(/^\s*(\D+)\s*([\d,.]+)\s*$/);
+    const match = priceText.match(/^\s*(\D+)\s*(\d+)\s*$/);
     if (!match) {
         throw new Error(`Invalid price format: ${priceText}`);
     }
     const [, currency, valueText] = match;
-    const value = Number(valueText.replace(/,./g, ''));
+    const value = Number(valueText);
     return { currency, value };
 }

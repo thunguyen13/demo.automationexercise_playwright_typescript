@@ -8,9 +8,11 @@
 2. Failure: Unsupported methods
 ### Search products
 1. Success: has param and keyword has:
-    a. blank space
+    a. blank space => all result
     b. upper case
-    c. matching - normal word
+        - Observed: "TOP" returns products whose name lacks the keyword but whose category contains it (e.g. Kids > Tops & Shirts); the response exposes `category`
+        => assumption: every product name contains the keyword
+    c. matching - in a case-insensitive manner
 2. Failure:
     a. has no param
     b. has param and keyword has:
@@ -39,7 +41,7 @@
     b. has valid + full data
     c. has valid + required data + some optional data: [required: email, password, name, lastname, firstname, city, address1, country, state, zipcode, mobile_number, (title, birth, company, address2)]
 2. Failure:
-    a. Lack of required data
+    a. Lack of required data => not mentioned => assumption required all, result is 400 + Bad request
         - email
         - password
         - name
@@ -102,11 +104,11 @@
     a. No exist email
     b. Invalid email
         - blank
-        - lack of username/domain   => assumption check email format by front end => result Not Found
+        - lack of username/domain   => assumption check email format strictly in register API => result Not Found
     c. Unsupported method
         - post
         - put
-        - delete 
+        - delete
 ## Note:
 1. in get/delete/verify api: case field = "" following behaviour of server -> not return Bad request response
 2. in register api: assumption case field = "" for required fields will return Bad request response
@@ -115,7 +117,7 @@
 # UI
 ## Register
 - Screen Sign up
-    - FE check format email => check valid check by browser => assumption: not allow internal email
+    - FE check format email => check valid check by browser => assumption: not allow email addresses with single-label domains
     - BE check existed email => error message
 - Screen Sign up information
     - BE check valid field [email, password, mobile_number, zipcode] => assumption: display error message under field when the field is invalid
@@ -134,3 +136,4 @@
     - Expiry year => assumption: FE check numeric with length = 4 => check by browser
     - Expiry date => assumption: BE check must not be in the past
 - Backend validation and payment failures are displayed in place of the success message.
+## Products: like API

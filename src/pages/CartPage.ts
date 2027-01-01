@@ -1,7 +1,8 @@
 import { CartTable, ProductRowIdentifier } from "@components/CartTable";
 import { CheckoutModal } from "@components/CheckoutModal";
 import { BasePage } from "@core/ui/BasePage";
-import { BaseVerification, VerificationOptions } from "@core/ui/BaseVerification";
+import { BaseVerification} from "@core/assertion/BaseVerification";
+import { AssertionOptions } from "@core/assertion/BaseAssertion";
 import { Locator, Page } from "@playwright/test";
 import { step } from "@utils/logger";
 
@@ -63,7 +64,7 @@ export class CartPage extends BasePage {
 
     /* ** VERIFICATION METHODS ** */
     @step("Verify current page is cart page and empty state should be {0}")
-    async verifyCurrentPage(isEmpty: boolean = false, options: VerificationOptions = {}) {
+    async verifyCurrentPage(isEmpty: boolean = false, options: AssertionOptions = {}) {
         const expectedUrl = new RegExp(`${this.PAGE_URL}$`);
         await BaseVerification.verifyCurrentUrl(this.page, expectedUrl, options);
         await BaseVerification.verifyPageTitle(this.page, this.PAGE_TITLE, options);
@@ -77,13 +78,13 @@ export class CartPage extends BasePage {
     }
 
     @step("Verify cart is empty")
-    async verifyCartIsEmpty(options: VerificationOptions = {}) {
+    async verifyCartIsEmpty(options: AssertionOptions = {}) {
         await BaseVerification.verifyText(this.empty.message, this.EMPTY_CART_MESSAGE, options);
         await this.cartTable.verifyCartTableIsNotDisplayed(options);
     }
 
     @step("Verify cart is not empty")
-    async verifyCartIsNotEmpty(options: VerificationOptions = {}) {
+    async verifyCartIsNotEmpty(options: AssertionOptions = {}) {
         await BaseVerification.verifyElementIsHidden(this.empty.message, options);
         await this.cartTable.verifyCartTableIsDisplayed(options);
     }

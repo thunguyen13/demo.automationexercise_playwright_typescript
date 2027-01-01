@@ -1,4 +1,4 @@
-import { BaseVerification } from "@core/ui/BaseVerification";
+import { BaseVerification } from "@core/assertion/BaseVerification";
 import { test } from "@fixtures/ui/common";
 import { ProductDetailsPage } from "@pages/ProductDetailsPage";
 import { ProductPage } from "@pages/ProductPage";

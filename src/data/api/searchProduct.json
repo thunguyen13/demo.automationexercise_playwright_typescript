@@ -1,9 +1,38 @@
 [
-    { "keyword": " ", "hasResult": true },
-    { "keyword": "a", "hasResult": true },
-    { "keyword": "abc", "hasResult": false },
-    { "keyword": "TOP", "hasResult": true },
-    { "keyword": "en top", "hasResult": true },
-    { "keyword": "!Top", "hasResult": false },
-    { "keyword": "  top", "hasResult": false }
+    {
+        "keyword": " ",
+        "hasResult": true
+    },
+    {
+        "keyword": "a",
+        "hasResult": true
+    },
+    {
+        "keyword": "abc",
+        "hasResult": false
+    },
+    {
+        "keyword": "BLUE",
+        "hasResult": true
+    },
+    {
+        "keyword": "TOP",
+        "hasResult": true,
+        "knownIssue": {
+            "kind": "assumption",
+            "reason": "Expects every listed product name to contain the keyword, observed some results match only by category (exposed in the response, not in the name); not in site spec. See docs.md > API > Product > Search products 1b"
+        }
+    },
+    {
+        "keyword": "en top",
+        "hasResult": true
+    },
+    {
+        "keyword": "!Top",
+        "hasResult": false
+    },
+    {
+        "keyword": "  top",
+        "hasResult": false
+    }
 ]
