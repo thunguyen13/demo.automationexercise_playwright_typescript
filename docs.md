@@ -2,10 +2,10 @@
 ## Product
 ### Get all products
 1. Success: Get
-2. Failure: Unsupported methods
+2. Failure: unsupported HTTP methods
 ### Get all brands
 1. Success: Get
-2. Failure: Unsupported methods
+2. Failure: unsupported HTTP methods
 ### Search products
 1. Success: has param and keyword has:
     a. blank space => all result
@@ -14,24 +14,24 @@
         => assumption: every product name contains the keyword
     c. matching - in a case-insensitive manner
 2. Failure:
-    a. has no param
+    a. missing parameter
     b. has param and keyword has:
         - multiple blank space
         - no matching - normal word
-    c. unsupported methods
+    c. unsupported HTTP methods
 ## Login
 1. Success: with valid registered account
 2. Failure:
-    a. lack of field
+    a. missing fields
         - email
         - password
     b. wrong data
-        - no exist email
+        - Non-existent email
         - exist email + wrong password
         - invalid email
             + blank
             + lack of username/domain    => case not mentioned in docs => assumption result is in Not Found case
-    c. unsupported methods
+    c. unsupported HTTP methods
         - get
         - put
         - delete
@@ -66,11 +66,11 @@
 ## Delete
 1. Success: Correct email + password
 2. Failure:
-    a. lack of field:
+    a. missing fields:
         - email
         - password
     b. wrong data:
-        - no exist email
+        - Non-existent email
         - exist email + wrong password
         - invalid email
             + blank
@@ -92,16 +92,16 @@
         - email
         - password
     b. wrong data email + password
-        - no exist email
+        - Non-existent email
         - exist email + wrong password
         - invalid email [lack of username/domain]
     c. invalid data in required field (check valid data)
         - mobile number      => not mentioned => assumption result is 400 + "Bad request. Invalid mobile number."
         - zipcode   => not mentioned => assumption result is 400 + "Bad request. Invalid zipcode."
 ## Get
-1. Success: Exist email     => User Detail is assumpted has the same type as User Info but has adding id field, no password field
+1. Success: Exist email     => User Detail is assumed has the same type as User Info but has adding id field, no password field
 2. Failure:
-    a. No exist email
+    a. Non-existent email
     b. Invalid email
         - blank
         - lack of username/domain   => assumption check email format strictly in register API => result Not Found
@@ -130,7 +130,7 @@
 - Card number => assumption:
     - FE check numeric => check valid by browser
     - BE check validation
-- CVC => assumption: FE check numweric with 3 or 4 digits => check by browser
+- CVC => assumption: FE check numeric with 3 or 4 digits => check by browser
 - Expiry:
     - Expiry month => assumption: FE check in range [01,12] => check by browser
     - Expiry year => assumption: FE check numeric with length = 4 => check by browser

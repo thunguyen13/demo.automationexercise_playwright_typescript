@@ -71,21 +71,21 @@ test.describe("Verify API Get User Detail retrieves error message for unsupporte
         }
     };
     test("Should retrieve error message for unsupported HTTP method: POST", async ({ apiClient }) => {
-        console.log(`TESTING GET USER DETAILS with unsupported HTTP method: POST and payload: ${JSON.stringify(payloadData.params)}`);
+        console.log(`TESTING POST USER DETAILS with unsupported HTTP method: POST and payload: ${JSON.stringify(payloadData.params)}`);
         const response = await apiClient.post(endpoint, payloadData);
         await BaseValidator.validateStatusCode(response, successCode);
         await BaseValidator.validateFieldValue(response, "responseCode", unsupportedMethodCode);
         await BaseValidator.validateErrorResponse(response, unsupportedMethodMsg);
     });
     test("Should retrieve error message for unsupported HTTP method: PUT", async ({ apiClient }) => {
-        console.log(`TESTING GET USER DETAILS with unsupported HTTP method: PUT and payload: ${JSON.stringify(payloadData.params)}`);
+        console.log(`TESTING PUT USER DETAILS with unsupported HTTP method: PUT and payload: ${JSON.stringify(payloadData.params)}`);
         const response = await apiClient.put(endpoint, payloadData);
         await BaseValidator.validateStatusCode(response, successCode);
         await BaseValidator.validateFieldValue(response, "responseCode", unsupportedMethodCode);
         await BaseValidator.validateErrorResponse(response, unsupportedMethodMsg);
     });
     test("Should retrieve error message for unsupported HTTP method: DELETE", async ({ apiClient }) => {
-        console.log(`TESTING GET USER DETAILS with unsupported HTTP method: DELETE and payload: ${JSON.stringify(payloadData.params)}`);
+        console.log(`TESTING DELETE USER DETAILS with unsupported HTTP method: DELETE and payload: ${JSON.stringify(payloadData.params)}`);
         const response = await apiClient.delete(endpoint, payloadData);
         await BaseValidator.validateStatusCode(response, successCode);
         await BaseValidator.validateFieldValue(response, "responseCode", unsupportedMethodCode);

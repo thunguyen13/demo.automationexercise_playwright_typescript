@@ -15,8 +15,6 @@ export class BaseValidator extends BaseAssertion{
         const expectFn = this.getExpect(options.soft);
         const actualStatus = response.status;
         const msg = `Expected status code ${expectedStatus}, but got ${actualStatus}`;
-        // expectFn(actualStatus, msg).toBe(expectedStatus);
-        // console.log(`==> Status code ${actualStatus} is as expected.`);
         await this.expectWithLog(
             () => expectFn(actualStatus, msg).toBe(expectedStatus),
             msg
@@ -33,8 +31,6 @@ export class BaseValidator extends BaseAssertion{
         const expectFn = this.getExpect(options.soft);
         const actualContentType = response.headers["content-type"];
         const msg = `Expected content type ${expectedContentType}, but got ${actualContentType}`;
-        // expectFn(actualContentType, msg).toBe(expectedContentType);
-        // console.log(`==> Content type ${actualContentType} is as expected.`);
         await this.expectWithLog(
             () => expectFn(actualContentType, msg).toBe(expectedContentType),
             msg
@@ -52,8 +48,6 @@ export class BaseValidator extends BaseAssertion{
         const body = response.body;
         for (const field of requiredFields) {
             const msg = `Expected field '${field}' to be present in the response body.`;
-            // expectFn(body, msg).toHaveProperty(field);
-            // console.log(`==> Required field '${field}' is present in the response body.`);  
             await this.expectWithLog(
                 () => expectFn(body, msg).toHaveProperty(field),
                 msg
@@ -71,8 +65,6 @@ export class BaseValidator extends BaseAssertion{
         const expectFn = this.getExpect(options.soft);
         const actualValue = this.getActualValueByPath(response, path);
         const msg = `Expected field '${path}' to have value ${JSON.stringify(expectedValue)}, but got ${JSON.stringify(actualValue)}`;
-        // expectFn(actualValue, msg).toBe(expectedValue);
-        // console.log(`==> Field '${path}' has value "${actualValue}" as expected.`);
         await this.expectWithLog(
             () => expectFn(actualValue, msg).toBe(expectedValue),
             msg
@@ -89,8 +81,6 @@ export class BaseValidator extends BaseAssertion{
         const expectFn = this.getExpect(options.soft);
         const actualValue = this.getActualValueByPath(response, path);
         const msg = `Expected field '${path}' to not be empty.`;
-        // expectFn(actualValue, msg).not.toBe('');
-        // console.log(`==> Field '${path}' has a non-empty value as expected.`);
         await this.expectWithLog(
             () => expectFn(actualValue, msg).not.toBe(''),
             msg
@@ -108,8 +98,6 @@ export class BaseValidator extends BaseAssertion{
         const expectFn = this.getExpect(options.soft);
         const actualValue = this.getActualValueByPath(response, path);
         const msg = `Expected field '${path}' to match pattern ${pattern}, but got ${actualValue}`;
-        // expectFn(actualValue, msg).toMatch(pattern);
-        // console.log(`==> Field '${path}' has value "${actualValue}" that matches the pattern ${pattern} as expected.`);
         await this.expectWithLog(
             () => expectFn(actualValue, msg).toMatch(pattern),
             msg
@@ -129,8 +117,6 @@ export class BaseValidator extends BaseAssertion{
         const actualValueLower = String(actualValue).toLowerCase();
         const expectedTextLower = String(expectedText).toLowerCase();
         const msg = `Expected field '${path}' to contain text "${expectedTextLower}", but got "${actualValueLower}"`;
-        // expectFn(actualValueLower, msg).toContain(expectedTextLower);
-        // console.log(`==> Field '${path}' has value "${actualValueLower}" when expected text is "${expectedTextLower}"`);
         await this.expectWithLog(
             () => expectFn(actualValueLower, msg).toContain(expectedTextLower),
             msg
@@ -149,8 +135,6 @@ export class BaseValidator extends BaseAssertion{
         const msgNotArray = `Expected field '${path}' to be an array, but got ${typeof actualValue}`;
         expectFn(Array.isArray(actualValue), msgNotArray).toBe(true);
         const msgNotEmpty = `Expected field '${path}' to be an empty array, and it has length ${actualValue.length}`;
-        // expectFn(actualValue.length, msgNotEmpty).toBe(0);
-        // console.log(`==> Field '${path}' is an empty array as expected.`);
         await this.expectWithLog(
             async () => expectFn(actualValue.length, msgNotEmpty).toBe(0),
             msgNotEmpty
@@ -169,8 +153,6 @@ export class BaseValidator extends BaseAssertion{
         const msgNotArray = `Expected field '${path}' to be an array, but got ${typeof actualValue}`;
         expectFn(Array.isArray(actualValue), msgNotArray).toBe(true);
         const msgEmpty = `Expected field '${path}' to be a non-empty array.`;
-        // expectFn(actualValue.length, msgEmpty).toBeGreaterThan(0);
-        // console.log(`==> Field '${path}' is a non-empty array as expected.`);
         await this.expectWithLog(
             () => expectFn(actualValue.length, msgEmpty).toBeGreaterThan(0),
             msgEmpty
@@ -188,11 +170,8 @@ export class BaseValidator extends BaseAssertion{
         const body = response.body;
         const msgLackingErrorField = `Expected an error message in response, and the response body contain an 'message' field.`;
         if (typeof body !== "object" || body == null || !( "message" in body )) throw new Error(msgLackingErrorField);
-        // //expect(body, msgLackingErrorField).toHaveProperty("message");
         const actualRes = body.message;
         const msgNotMatchingError = `Expected error message to be ${expectedMessage}, but got ${actualRes}`;
-        // expectFn(actualRes, msgNotMatchingError).toBe(expectedMessage);
-        // console.log(`==> Error message "${actualRes}" is as expected.`);
         await this.expectWithLog(
             () => expectFn(actualRes, msgNotMatchingError).toBe(expectedMessage),
             msgNotMatchingError
@@ -212,8 +191,6 @@ export class BaseValidator extends BaseAssertion{
         const validate = ajv.compile(schema);
         const valid = validate(body);
         const msg = `Expected response body to match the schema, but got validation errors: ${JSON.stringify(validate.errors, null, 2)}`;
-        // expectFn(valid, msg).toBe(true);
-        // console.log(`==> Response body matches the expected schema.`);
         await this.expectWithLog(
             () => expectFn(valid, msg).toBe(true),
             msg
@@ -232,8 +209,6 @@ export class BaseValidator extends BaseAssertion{
         const msgNotArray = `Expected field '${path}' to be an array, but got ${typeof actualArray}`;
         expectFn(Array.isArray(actualArray), msgNotArray).toBe(true);
         const msgHasDuplicates = `Expected array at field '${path}' to have no duplicate objects.`;
-        // expectFn(getDuplicateByKey(actualArray, "id").length, msgHasDuplicates).toBe(0);
-        // console.log(`==> Array at field '${path}' has no duplicate objects as expected.`);
         await this.expectWithLog(
             () => expectFn(getDuplicateByKey(actualArray, "id").length, msgHasDuplicates).toBe(0),
             msgHasDuplicates
@@ -251,8 +226,6 @@ export class BaseValidator extends BaseAssertion{
         const expectFn = this.getExpect(options.soft);
         const actualObject = this.getActualValueByPath(response, path);
         const msgObjectNotContains = `Expected object with path '${path}' matches the expected object.`;
-        // expectFn(actualObject, msgObjectNotContains).toMatchObject(expectedObject);
-        // console.log(`==> Object ${JSON.stringify(actualObject)} matches the expected object ${JSON.stringify(expectedObject)} as expected.`);
         await this.expectWithLog(
             () => expectFn(actualObject, msgObjectNotContains).toMatchObject(expectedObject),
             msgObjectNotContains

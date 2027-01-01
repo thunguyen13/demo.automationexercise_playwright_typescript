@@ -5,28 +5,6 @@ import { AssertionOptions } from "@core/assertion/BaseAssertion";
 import { step } from "@utils/logger";
 import { UserInfo } from "@services/AuthService";
 
-// export interface AccountInformation {
-//     title: string; //"Mr" | "Mrs";
-//     name: string;
-//     email: string;
-//     password: string;
-//     birth_date: string;
-//     birth_month: string;
-//     birth_year: string;
-//     newsLetter?: boolean;
-//     offers?: boolean;
-//     firstName: string;
-//     lastName: string;
-//     company: string;
-//     address: string;
-//     address2: string;
-//     country: string | number;
-//     state: string;
-//     city: string;
-//     zipCode: string;
-//     mobileNumber: string;
-// }
-
 export const requiredFields = ["email", "name", "password", "firstname", "lastname", "address1", "country", "state", "city", "zipcode", "mobile_number"] as const satisfies readonly (keyof UserInfo)[];
 export type RequiredFields = typeof requiredFields[number];
 export const autoFilledFields = ["name", "email"] as const satisfies readonly (keyof UserInfo)[];

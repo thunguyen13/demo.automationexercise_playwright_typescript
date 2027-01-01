@@ -71,13 +71,6 @@ export class PaymentPage extends BasePage {
         const result = await this.successMessage.evaluate(
             (element, {timeout, expectedText}) => {
                 return new Promise((resolve) => {
-                    // const element = document.querySelector('#success_message');
-                    // if (!element) {
-                    //     console.error('Success message element not found');
-                    //     resolve(false);
-                    //     return;
-                    // }
-
                     const isMessageDisplayed = () => {
                         const isVisible = !element.classList.contains('hide');
                         const text = element.textContent?.replace(/\s+/g, ' ').trim();
