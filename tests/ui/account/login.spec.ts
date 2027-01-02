@@ -23,7 +23,7 @@ test.describe("Success Login with valid credentials", () => {
         const homePage = new HomePage(page);
 
         await logInSignUpPage.navigateTo("login");
-        await logInSignUpPage.login(validEmail, validPassword);
+        await logInSignUpPage.login(validEmail + `test_fail`, validPassword);
         await homePage.header.verifyLoggedInAsText(`${validName}`);
     });
 });
