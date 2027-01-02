@@ -23,7 +23,7 @@ test.describe("Logout", () => {
         await homePage.header.verifyLoggedInAsText(`${validName}`);
         console.log('');
     });
-    test("Should logout successfully", async ({ page }) => {
+    test("Should logout successfully", {tag: "@smoke"}, async ({ page }) => {
         console.log(`[TEST] Logging out user: ${validEmail}`);
         const homePage = new HomePage(page);
         const logInSignUpPage = new LogInSignUpPage(page);

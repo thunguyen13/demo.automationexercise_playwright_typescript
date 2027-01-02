@@ -17,7 +17,7 @@ test.beforeAll(async ({ createUser }) => {
 });
 
 test.describe("Success Login with valid credentials", () => {
-    test("Should login successfully", async ({ page }) => {
+    test("Should login successfully", {tag: "@smoke"}, async ({ page }) => {
         console.log(`[TEST] Logging in user: ${validEmail}`);
         const logInSignUpPage = new LogInSignUpPage(page);
         const homePage = new HomePage(page);
@@ -30,28 +30,34 @@ test.describe("Success Login with valid credentials", () => {
 
 test.describe("Login unsuccessfully with invalid credentials", () => {
     for (const testCase of invalidLoginData) {
-        test(`Should unsuccessfully login when "${testCase.name}"`, knownIssueMeta(testCase.knownIssue), async ({ page }) => {
-            test.fail(!!testCase.knownIssue, testCase.knownIssue?.reason);
+        test(`Should unsuccessfully login when "${testCase.name}"`, 
+            { 
+                ...knownIssueMeta(testCase.knownIssue),
+                ...(testCase.smoke ? {tag: "@smoke"} : {})
+            }, 
+            async ({ page }) => {
+                test.fail(!!testCase.knownIssue, testCase.knownIssue?.reason);
 
-            console.log(`[TEST] Case: ${testCase.name}`);
-            const data = getRequiredField(testCase, "data");
-            const expectedFieldError = testCase.expectedFieldError;
-            const errorMessage = testCase.errorMessage;
+                console.log(`[TEST] Case: ${testCase.name}`);
+                const data = getRequiredField(testCase, "data");
+                const expectedFieldError = testCase.expectedFieldError;
+                const errorMessage = testCase.errorMessage;
 
-            const logInSignUpPage = new LogInSignUpPage(page);
+                const logInSignUpPage = new LogInSignUpPage(page);
 
-            await logInSignUpPage.navigateTo("login");
-            await logInSignUpPage.login(data.email, data.password);
-            if (expectedFieldError) {
-                await logInSignUpPage.verifyLoginFormFieldIsInvalid(expectedFieldError);
-                await logInSignUpPage.verifyCurrentPage();
-            } else if (errorMessage) {
-                await logInSignUpPage.verifyErrorMessage("login", errorMessage);
-                await logInSignUpPage.verifyCurrentPage();
-            } else {
-                throw new Error(`Test case "${testCase.name}" does not have expectedFieldError or errorMessage defined.`);
+                await logInSignUpPage.navigateTo("login");
+                await logInSignUpPage.login(data.email, data.password);
+                if (expectedFieldError) {
+                    await logInSignUpPage.verifyLoginFormFieldIsInvalid(expectedFieldError);
+                    await logInSignUpPage.verifyCurrentPage();
+                } else if (errorMessage) {
+                    await logInSignUpPage.verifyErrorMessage("login", errorMessage);
+                    await logInSignUpPage.verifyCurrentPage();
+                } else {
+                    throw new Error(`Test case "${testCase.name}" does not have expectedFieldError or errorMessage defined.`);
+                }
             }
-        });
+        );
     }
 });
 

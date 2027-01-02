@@ -5,7 +5,8 @@ type SearchCase = {
     keyword: string,
     hasResult: boolean,
     name: string,
-    knownIssue?: KnownIssue
+    knownIssue?: KnownIssue,
+    smoke?: boolean
 }
 type FilterCategoryCase = {
     mainCategory: MainCategory,
@@ -31,12 +32,12 @@ export const ISSUES: Record<string, KnownIssue> = {
 export const search: SearchCase[] = [
     { keyword: "", hasResult: true, name: "Empty string" },
     { keyword: " ", hasResult: true, name: "Only space" },
-    { keyword: "a", hasResult: true, name: "Single character" },
+    { keyword: "a", hasResult: true, name: "Single character", },
     { keyword: "- pink", hasResult: true, name: "Special character" },
     { keyword: "GREEN", hasResult: true, name: "Uppercase" },
     { keyword: "TOP", hasResult: true, name: "Uppercase - Match Category name", knownIssue: ISSUES.SEARCH_RESULT },
-    { keyword: "en top", hasResult: true, name: "Partial match" },
-    { keyword: "!Top", hasResult: false, name: "Special character - Non-existing name" },
+    { keyword: "en top", hasResult: true, name: "Partial match", smoke: true },
+    { keyword: "!Top", hasResult: false, name: "Special character - Non-existing name", smoke: true },
     { keyword: "  top", hasResult: false, name: "Multiple spaces - Non-existing name" },
 ]
 

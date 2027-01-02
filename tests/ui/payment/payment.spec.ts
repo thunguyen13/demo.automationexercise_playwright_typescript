@@ -21,7 +21,7 @@ test.beforeEach(async ({ page, createdUser }) => {
 });
 
 test.describe('Payment Success', () => {
-    test('Should display success message after payment and redirection to Payment Done page', async ({ page, preparedCartProducts, createdUser }) => {
+    test('Should display success message after payment and redirection to Payment Done page', {tag: "@smoke"}, async ({ page, preparedCartProducts, createdUser }) => {
         console.log("[TEST] Verify payment success message and redirection to Payment Done page for user: " + createdUser.email);
 
         const cartPage = new CartPage(page);
@@ -46,7 +46,7 @@ test.describe('Payment Success', () => {
 
 test.describe('Payment Form Validation - Missing Fields', () => {
     for (const testCase of invalidPaymentDetails_missingFieldData) {
-        test(`Should display validation error when "${testCase.name}"`, async ({ page, preparedCartProducts }) => {
+        test(`Should display validation error when "${testCase.name}"`, testCase.smoke ? {tag: "@smoke"} : {}, async ({ page, preparedCartProducts }) => {
             console.log(`[TEST] Case: ${testCase.name}`);
 
             const cartPage = new CartPage(page);
@@ -67,8 +67,8 @@ test.describe('Payment Form Validation - Missing Fields', () => {
 
 test.describe('Payment Form Validation - Invalid Format Fields', () => {
     for (const testCase of invalidPaymentDetails_invalidFormatField) {
-        test(`Should display validation error when "${testCase.name}"`, knownIssueMeta(testCase.knowIssue), async ({ page, preparedCartProducts }) => {
-            test.fail(!!testCase.knowIssue, testCase.knowIssue?.reason);
+        test(`Should display validation error when "${testCase.name}"`, knownIssueMeta(testCase.knownIssue), async ({ page, preparedCartProducts }) => {
+            test.fail(!!testCase.knownIssue, testCase.knownIssue?.reason);
 
             console.log(`[TEST] Case: ${testCase.name}`);
 
@@ -90,8 +90,8 @@ test.describe('Payment Form Validation - Invalid Format Fields', () => {
 
 test.describe('Payment Form Validation - Invalid Card', () => {
     for (const testCase of invalidPaymentDetails_invalidFieldValue) {
-        test(`Should display validation error when "${testCase.name}"`, knownIssueMeta(testCase.knowIssue), async ({ page, preparedCartProducts }) => {
-            test.fail(!!testCase.knowIssue, testCase.knowIssue?.reason);
+        test(`Should display validation error when "${testCase.name}"`, knownIssueMeta(testCase.knownIssue), async ({ page, preparedCartProducts }) => {
+            test.fail(!!testCase.knownIssue, testCase.knownIssue?.reason);
 
             console.log(`[TEST] Case: ${testCase.name}`);
 

@@ -14,7 +14,7 @@ const validName = getRequiredField(validAccInfo, "name");
 test.describe.configure({ mode: "parallel" });
 
 test.describe("Registration flow with valid data", () => {
-    test("Should register successfully and navigate to account created page", async ({ page, trackUserForCleanup }) => {
+    test("Should register successfully and navigate to account created page", {tag: "@smoke"}, async ({ page, trackUserForCleanup }) => {
         console.log(`[TEST] Registering user: ${validEmail}`);
 
         const logInSignUpPage = new LogInSignUpPage(page);

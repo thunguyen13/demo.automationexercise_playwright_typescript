@@ -6,7 +6,7 @@ import { getRandomIndexList } from "@utils/helpers";
 
 
 test.describe("List Products", () => {
-    test("Should display list of products with correct header", async ({ page }) => {
+    test("Should display list of products with correct header", {tag: "@smoke"}, async ({ page }) => {
         const productPage = new ProductPage(page);
         const listProduct = productPage.listProduct;
         const expectFn = BaseVerification.getExpect();
