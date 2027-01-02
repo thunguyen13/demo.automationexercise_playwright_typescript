@@ -40,6 +40,7 @@ jobs:
         with:
           name: playwright-report-api
           path: playwright-report/
+          if-no-files-found: error
           retention-days: 15
   ui_tests:
     runs-on: ubuntu-26.04
@@ -84,4 +85,5 @@ jobs:
         with:
           name: playwright-report-ui-${{ matrix.browser }}
           path: playwright-report/
+          if-no-files-found: error
           retention-days: 15
