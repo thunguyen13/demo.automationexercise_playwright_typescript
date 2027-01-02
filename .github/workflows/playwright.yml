@@ -1,8 +1,17 @@
 name: Playwright Tests
 on:
   pull_request:
-    branches: [ main ]
+    branches: [main]
   workflow_dispatch:
+    inputs:
+      suite:
+        description: "Test suite to run"
+        required: true
+        type: choice
+        options:
+          - smoke
+          - full
+        default: "smoke"
 concurrency:
   group: playwright-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -14,24 +23,25 @@ jobs:
     env:
       API_URL: ${{ vars.API_URL }}
     steps:
-    - uses: actions/checkout@v7
-    - uses: actions/setup-node@v7
-      with:
-        node-version: 24
-        cache: 'npm'
-    - name: Install dependencies
-      run: npm ci
-    - name: TypeScript typecheck
-      run: npx tsc --noEmit
-    - name: Run Playwright API tests
-      run: npm run test:api
-    - name: Upload test results
-      uses: actions/upload-artifact@v7
-      if: ${{ !cancelled() }}
-      with:
-        name: playwright-report-api
-        path: playwright-report/
-        retention-days: 15
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: "npm"
+      - name: Install dependencies
+        run: npm ci
+      - name: TypeScript typecheck
+        run: npm run typecheck
+      - name: Run Playwright API tests
+        run: npm run test:api
+      - name: Upload test results
+        uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report-api
+          path: playwright-report/
+          if-no-files-found: error
+          retention-days: 15
   ui_tests:
     runs-on: ubuntu-26.04
     env:
@@ -40,31 +50,40 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: [chromium, firefox, webkit]
+        browser: ${{ fromJSON(
+            (github.event_name == 'workflow_dispatch' && inputs.suite == 'full')
+            && '["chromium", "firefox", "webkit"]'
+            || '["chromium"]'
+          )}}
       max-parallel: 2
     steps:
-    - uses: actions/checkout@v7
-    - uses: actions/setup-node@v7
-      with:
-        node-version: 24
-        cache: 'npm'
-    - name: Install dependencies
-      run: npm ci
-    - name: Cache Playwright Browsers
-      uses: actions/cache@v6
-      with:
-        path: ~/.cache/ms-playwright
-        key: ${{ runner.os }}-${{ matrix.browser }}-playwright-${{ hashFiles('**/package-lock.json') }}
-        restore-keys: |
-          ${{ runner.os }}-playwright-
-    - name: Install Playwright Browsers
-      run: npx playwright install --with-deps ${{ matrix.browser }}
-    - name: Run Playwright UI tests
-      run: npm run test:ui-${{ matrix.browser }}
-    - name: Upload test results
-      uses: actions/upload-artifact@v7
-      if: ${{ !cancelled() }}
-      with:
-        name: playwright-report-ui-${{ matrix.browser }}
-        path: playwright-report/
-        retention-days: 15
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: "npm"
+      - name: Install dependencies
+        run: npm ci
+      - name: Cache Playwright Browsers
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-${{ matrix.browser }}-playwright-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Run Playwright UI smoke tests
+        if: matrix.browser == 'chromium' && (github.event_name == 'pull_request' || inputs.suite == 'smoke')
+        run: npm run test:ui-chromium:smoke
+      - name: Run Playwright UI full tests
+        if: github.event_name == 'workflow_dispatch' && inputs.suite == 'full'
+        run: npm run test:ui-${{ matrix.browser }}
+      - name: Upload test results
+        uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report-ui-${{ matrix.browser }}
+          path: playwright-report/
+          if-no-files-found: error
+          retention-days: 15

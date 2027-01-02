@@ -30,9 +30,7 @@ export interface UserInfo {
 
 export class AuthService {
 
-    constructor(private client: ApiClient) {
-        //  super(client);
-    }
+    constructor(private client: ApiClient) {}
 
     /**
      * To login and verify if the account is existing

@@ -11,6 +11,7 @@ type Case = {
   errorMessage: string;
   data: Partial<UserInfo>;
   knownIssue?: KnownIssue;
+  smoke?: boolean;
 };
 
 const randomString = generateUniqueNumberString(100, 999, true);
@@ -284,6 +285,7 @@ export const invalidLoginData: Array<Case> = [
     data: {
       email: validAccInfo.email,
       password: "wrongPassword",
-    }
+    },
+    smoke: true
   }
 ];

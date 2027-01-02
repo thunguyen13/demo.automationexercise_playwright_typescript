@@ -92,29 +92,6 @@ export class ProductDetailsPage extends BasePage {
         await BaseVerification.verifyAttribute(this.productDetails.image, "src", expected.imageSrc ?? "", options);
     }
 
-    // @step("Verifying product details with expected details: {0}")
-    // async verifyProductDetails(expected: ProductDetails, options: AssertionOptions = {}) {
-    //     if (Object.keys(expected).length === 0) {
-    //         throw new Error("Expected product details cannot be empty");
-    //     }
-    //     if (expected.category !== undefined) {
-    //         console.log(`==> Verifying product category: expected='${expected.category}'`);
-    //         await BaseVerification.verifyText(this.productDetails.category, expected.category, options);
-    //     }
-    //     if (expected.condition !== undefined) {
-    //         console.log(`==> Verifying product condition: expected='${expected.condition}'`);
-    //         await BaseVerification.verifyText(this.productDetails.condition, expected.condition, options);
-    //     }
-    //     if (expected.availability !== undefined) {
-    //         console.log(`==> Verifying product availability: expected='${expected.availability}'`);
-    //         await BaseVerification.verifyText(this.productDetails.availability, expected.availability, options);
-    //     }
-    //     if (expected.brand !== undefined) {
-    //         console.log(`==> Verifying product brand: expected='${expected.brand}'`);
-    //         await BaseVerification.verifyText(this.productDetails.brand, expected.brand, options);
-    //     }
-    // }
-
     @step("Verifying product details with expected details: {0}")
     async verifyProductDescription(expected: ProductDescription, options: AssertionOptions = {}) {
         const expectFn = BaseVerification.getExpect(options.soft);

@@ -33,7 +33,7 @@ test.describe("Add product to cart", () => {
         await cartTable.verifyProductsInCart(addedProduct);
     });
 
-    test("Verify add product to cart from product page", async ({ page }) => {
+    test("Verify add product to cart from product page", {tag: "@smoke"}, async ({ page }) => {
         console.log(`[TEST] Verify add product to cart from product page`);
 
         const productPage = new ProductPage(page);

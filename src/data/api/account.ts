@@ -370,7 +370,7 @@ export const failureGetUserDetailData: Array<TypeGetUserDetail> = [
     message: "Bad request, email parameter is missing in GET request.",
   },
   {
-    case: `No exist email`,
+    case: `Non-existent email`,
     payloadData: { email: `no_exist_email_${randomString}@gmail.test` },
     code: 404,
     message: "Account not found with this email, try another email!",
@@ -479,7 +479,7 @@ export const badRequestUpdateData: Array<TypeUserInfo> = [
 
 export const notFoundUpdateData: Array<TypeUserInfo> = [
   {
-    case: `No exist email`,
+    case: `Non-existent email`,
     payloadData: buildData(validAccInfo, {
       overrides: {
         email: `no_exist_email_${randomString}@gmail.test`,

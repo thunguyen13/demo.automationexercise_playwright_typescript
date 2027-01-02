@@ -18,7 +18,7 @@ allure-results/
 *.env
 
 # logs
-.log
+*.log
 
 # storage
 auth/storage/

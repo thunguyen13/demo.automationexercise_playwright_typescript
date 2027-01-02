@@ -6,7 +6,7 @@ import { ProductPage } from "@pages/ProductPage";
 import { getRandomIndexList, getRandomInt } from '@utils/helpers';
 
 test.describe("Remove From Cart", () => {
-    test("Should remove the only product from cart", async ({ page }) => {
+    test("Should remove the only product from cart", {tag: "@smoke"}, async ({ page }) => {
         const productPage = new ProductPage(page);
         const listProduct = productPage.listProduct;
         const cartModal = listProduct.cartModal;

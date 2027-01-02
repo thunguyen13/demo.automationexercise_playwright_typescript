@@ -14,7 +14,6 @@ test.describe("Filter Products By Category", () => {
             const listProduct = productPage.listProduct;
             const producDetailsPage = new ProductDetailsPage(page);
             const expectedHeader = `${testCase.mainCategory} - ${testCase.subCategory} Products`;
-            // const expectedCategoryText = `Category: ${testCase.mainCategory} > ${testCase.subCategory}`;
             const expectedCategoryText = `${testCase.mainCategory} > ${testCase.subCategory}`;
 
             await productPage.navigateTo();
@@ -42,7 +41,6 @@ test.describe("Filter Products By Brand", () => {
             const listProduct = productPage.listProduct;
             const producDetailsPage = new ProductDetailsPage(page);
             const expectedHeader = `Brand - ${testCase.brand} Products`;
-            // const expectedBrandText = `Brand: ${testCase.brand}`;
             const expectedBrandText = testCase.brand;
 
             await productPage.navigateTo();
@@ -64,7 +62,7 @@ test.describe("Filter Products By Brand", () => {
 });
 
 test.describe("Filter Input Guard", {tag: ["@framework"]}, () => {
-    test("Should throw immediately for a non-existing subcategory", async ({ page }) => {
+    test("Should throw error immediately for a non-existing subcategory", async ({ page }) => {
         const productPage = new ProductPage(page);
         const listProduct = productPage.listProduct;
         const errorMessage = "Expected to throw an error for a non-existing subcategory";
@@ -76,7 +74,7 @@ test.describe("Filter Input Guard", {tag: ["@framework"]}, () => {
         );
     });
 
-    test("Should throw immediately for a non-existing brand", async ({ page }) => {
+    test("Should throw error immediately for a non-existing brand", async ({ page }) => {
         const productPage = new ProductPage(page);
         const listProduct = productPage.listProduct;
         const errorMessage = "Expected to throw an error for a non-existing brand";

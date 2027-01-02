@@ -125,7 +125,7 @@ test.describe('Register Unsupported HTTP Method', () => {
         await BaseValidator.validateFieldValue(response, "detail", unsupportedMethodMsg.replace("{method}", "GET"));
     });
     test(`Should fail to register with unsupported HTTP method: PUT`, async ({ apiClient, trackUserForCleanup }) => {
-        console.log(`TESTING REGISTRATION ACCOUNT with unsupported HTTP method: GET and payload data: ${JSON.stringify(payloadData.form)}`);
+        console.log(`TESTING REGISTRATION ACCOUNT with unsupported HTTP method: PUT and payload data: ${JSON.stringify(payloadData.form)}`);
         const response = await apiClient.put(endpoint, payloadData);
         trackUserForCleanUpIfCreated(
             response, 
@@ -136,7 +136,7 @@ test.describe('Register Unsupported HTTP Method', () => {
         await BaseValidator.validateFieldValue(response, "detail", unsupportedMethodMsg.replace("{method}", "PUT"));
     });
     test(`Should fail to register with unsupported HTTP method: DELETE`, async ({ apiClient, trackUserForCleanup }) => {
-        console.log(`TESTING REGISTRATION ACCOUNT with unsupported HTTP method: GET and payload data: ${JSON.stringify(payloadData.form)}`);
+        console.log(`TESTING REGISTRATION ACCOUNT with unsupported HTTP method: DELETE and payload data: ${JSON.stringify(payloadData.form)}`);
         const response = await apiClient.delete(endpoint, payloadData);
         trackUserForCleanUpIfCreated(
             response, 

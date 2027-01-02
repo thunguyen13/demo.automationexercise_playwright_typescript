@@ -25,7 +25,7 @@ test.describe("Address Details Verification - Full Infomation", () => {
         console.log("============================================================\n");
     });
 
-    test("Verify address details when account has full information", async ({ page, preparedCartProducts, createdUser }) => {
+    test("Verify address details when account has full information", {tag: "@smoke"}, async ({ page, preparedCartProducts, createdUser }) => {
         console.log("[TEST] Verify address details when account has full information for user: " + createdUser.email);
 
         const cartPage = new CartPage(page);
@@ -119,7 +119,7 @@ test.describe("Order Verification", () => {
         console.log("============================================================\n");
     });
 
-    test("Verify order information matches cart and total amount is correct", async ({ page, preparedCartProducts }) => {
+    test("Verify order information matches cart and total amount is correct", {tag: "@smoke"}, async ({ page, preparedCartProducts }) => {
         console.log("[TEST] Verify order information matches cart and total amount is correct");
 
         const cartPage = new CartPage(page);

@@ -25,6 +25,7 @@ export class Header extends BaseComponent {
     }
 
     public readonly loggedInAsText = "Logged in as";
+    
     /**
      * Click on the logo in the header
      */
