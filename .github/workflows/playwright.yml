@@ -73,7 +73,7 @@ jobs:
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps ${{ matrix.browser }}
       - name: Run Playwright UI smoke tests
-        if: matrix.browser == 'chromiun' && (github.event_name == 'pull_request' || inputs.suite == 'smoke')
+        if: matrix.browser == 'chromium' && (github.event_name == 'pull_request' || inputs.suite == 'smoke')
         run: npm run test:ui-chromium:smoke
       - name: Run Playwright UI full tests
         if: github.event_name == 'workflow_dispatch' && inputs.suite == 'full'
